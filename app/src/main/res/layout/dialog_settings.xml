@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsScroll"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:background="#CC000000"
+    android:scrollbars="vertical"
+    android:fadeScrollbars="true"
+    android:fadingEdgeLength="24dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Titel -->
+        <TextView
+            android:id="@+id/titleSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RetroCalc Settings"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:paddingBottom="12dp" />
+
+        <!-- Haptik -->
+        <CheckBox
+            android:id="@+id/checkboxFeedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:text="Haptic feedback" />
+
+        <!-- Autospara -->
+        <CheckBox
+            android:id="@+id/checkboxAutoSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:text="Auto-save/load emulator state"
+            android:checked="true"/>
+
+        <!-- Tema -->
+        <TextView
+            android:id="@+id/headerTheme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Theme:"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:paddingTop="12dp"
+            android:paddingBottom="4dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupThemes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioClassic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Classic Theme"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioSimple"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Simple Theme"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <!-- LCD‑palett -->
+        <TextView
+            android:id="@+id/headerLcdPalette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LCD colors:"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:paddingTop="12dp"
+            android:paddingBottom="4dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupLcdPalette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioPaletteClassic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Black / White"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioPaletteTiMono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TI-like green / gray"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioPaletteBlueGhost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Blue tint"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioPaletteAmber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amber"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioPaletteInverted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Inverted"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <!-- ladda software-->
+        <Button
+            android:id="@+id/btnImportProgram"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📥 Load program/app"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Ladda ROM -->
+        <Button
+            android:id="@+id/btnLoadRom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📂 Load ROM file"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Valid ROMs header -->
+<TextView
+    android:id="@+id/headerValidRoms"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Valid ROMs"
+    android:textStyle="bold"
+    android:textSize="14sp"
+    android:textColor="#FFFFFF"
+    android:paddingTop="12dp"
+    android:paddingBottom="4dp" />
+
+<!-- Valid ROMs list -->
+<TextView
+    android:id="@+id/textValidRoms"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textColor="#FFFFFF"
+    android:textSize="13sp"
+    android:text="• TI‑73\n• TI‑76.fr\n• TI‑81\n• TI‑82\n• TI‑83 / TI‑83 Plus / TI‑83 Plus SE\n• TI‑84 Plus / TI‑84 Plus SE\n• TI‑85\n• TI‑86\n• TI‑Nspire (84+ emu)"
+    android:paddingBottom="8dp" />
+        
+
+      <!-- Scrollbar + radio‑lista för ROMs -->
+<ScrollView
+    android:id="@+id/romScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:scrollbars="vertical"
+    android:fadeScrollbars="true"
+    android:fadingEdgeLength="24dp">
+
+    <RadioGroup
+        android:id="@+id/romRadioGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</ScrollView>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:background="#40FFFFFF" />
+
+        <!-- About -->
+        <TextView
+        
+            android:id="@+id/textAboutHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="About"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/textAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:autoLink="web"
+            android:linksClickable="true"/>
+    </LinearLayout>
+</ScrollView>

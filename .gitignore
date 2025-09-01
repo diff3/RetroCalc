@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+**/build/
+/app/.cxx
+**/.cxx/
+
+# Local configuration
+*.iml
+.idea/
+*.ipr
+*.iws
+
+# OS/system files
+.DS_Store
+Thumbs.db
+
+# Kotlin/Java/Android
+*.class
+*.apk
+*.ap_
+*.dex
+
+# CMake / native
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+
+# Logs
+*.log
+
+# NDK obj/outputs
+obj/
+*.o
+*.so
+
+# Misc
+captures/
+app/src/main/assets/**
+!app/src/main/assets/.keep

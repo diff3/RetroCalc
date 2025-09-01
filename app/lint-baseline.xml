@@ -1,0 +1,2722 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.1.0" type="baseline" client="gradle" dependencies="false" name="AGP (8.1.0)" variant="all" version="8.1.0">
+
+    <issue
+        id="ScopedStorage"
+        message="READ_EXTERNAL_STORAGE is deprecated (and is not granted) when targeting Android 13+. If you need to query or interact with MediaStore or media files on the shared storage, you should instead use one or more new storage permissions: `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` or `READ_MEDIA_AUDIO`."
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.READ_EXTERNAL_STORAGE&quot; />"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="5"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="ScopedStorage"
+        message="WRITE_EXTERNAL_STORAGE is deprecated (and is not granted) when targeting Android 13+. If you need to write to shared storage, use the `MediaStore.createWriteRequest` intent."
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot; />"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="6"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NestedScrolling"
+        message="The vertically scrolling `ScrollView` should not contain another vertically scrolling widget (`ScrollView`)"
+        errorLine1="&lt;ScrollView"
+        errorLine2=" ~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="174"
+            column="2"/>
+    </issue>
+
+    <issue
+        id="OldTargetApi"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details."
+        errorLine1="    defaultConfig {"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="17"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="        Log.d(TAG, &quot;setup: Initializing keypad with ${keyMap.size} keys&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="87"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                Log.d(TAG, &quot;setup vibrateIfEnabled: Feedback enabled → vibrating&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="95"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                        Log.d(TAG, &quot;setup 2ND pressed → pending=$pendingModifier, locked=$lockedModifier&quot;)"
+        errorLine2="                              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="115"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                        Log.d(TAG, &quot;setup ALPHA pressed → pending=$pendingModifier, locked=$lockedModifier&quot;)"
+        errorLine2="                              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="132"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                        Log.d(TAG, &quot;setup CLEAR pressed → reset modifiers&quot;)"
+        errorLine2="                              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="141"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                            Log.d(TAG, &quot;setup Menu button $buttonId breaks ALPHA lock&quot;)"
+        errorLine2="                                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="150"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="        Log.d(TAG, &quot;applyUi: Updating labels and modifier indicators&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="164"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="        Log.d(TAG, &quot;handleModifiedPress: button=$buttonId key=$keyCode modifier=$active&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="183"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                Log.d(TAG, &quot;handleModifiedPress: Sent 2ND + $keyCode&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="189"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                Log.d(TAG, &quot;handleModifiedPress: Sent ALPHA + $keyCode&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="196"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="                Log.d(TAG, &quot;handleModifiedPress: Sent $keyCode&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="202"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="        Log.d(TAG, &quot;updateKeyLabels: Applying labels for modifier=$modifier&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="210"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc KeypadBinder.kt)"
+        errorLine1="        Log.d(TAG, &quot;resetDefaultButtonTexts: Caching original button labels&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="223"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;prefListener: Palette changed to ${currentPalette.name}&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="56"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="    Log.d(TAG, &quot;onCreate: Starting MainActivity&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="73"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="    Log.d(TAG, &quot;onCreate: Completed setup&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="106"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="    Log.d(TAG, &quot;onStart: Invoked&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="113"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.i(TAG, &quot;onStart: Emulator already running&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="116"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.w(TAG, &quot;onStart No ROM path in prefs&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="122"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.e(TAG, &quot;onStart: ROM invalid or missing: $romPath&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="138"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.w(TAG, &quot;trySaveStateIfReady: Emulator not ready, skipping save&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="148"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;trySaveStateIfReady: State saved&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="154"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;onStop: Saving state and stopping emulator&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="160"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;loadThemeLayout: Applying layout and theme&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="170"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;loadThemeLayout: Theme=$currentTheme&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="174"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;loadThemeLayout btnSettings: clicked → showing settings dialog&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="182"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;loadThemeLayout KeypadBinder: pressed key $code&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="187"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;loadThemeLayout: Showing ready message&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="200"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.w(TAG, &quot;startIfRomValid: No ROM path&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="212"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.e(TAG, &quot;startIfRomValid: ROM missing or invalid&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="219"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;startIfRomValid: Starting emulator&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="225"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.e(TAG, &quot;startIfRomValid: Failed to start emulator&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="228"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;startIfRomValid: LCD rendering enabled&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="239"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;startIfRomValid: ON key pressed&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="249"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.i(TAG, &quot;startIfRomValid: Emulator fully ready&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="252"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;launchRomPicker: Opening ROM file picker&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="258"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;launchProgramPicker: Opening program/var picker&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="263"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;applyTheme: Applying theme: $themeName&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="268"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;shutdownEmulator: Stopping emulator&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="277"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="    Log.i(TAG, &quot;activateRomAndRestart: ROM=${romFile.name}&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="284"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="    Log.d(TAG, &quot;activateRomAndRestart: isEmulatorRunning = $isEmulatorRunning&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="298"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.w(TAG, &quot;romPickerLauncher: No file selected&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="308"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.w(TAG, &quot;romPickerLauncher: Invalid file: $fileName&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="316"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.i(TAG, &quot;romPickerLauncher ROM copied: ${romFile.name}&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="333"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.e(TAG, &quot;romPickerLauncher Error loading ROM: ${e.message}&quot;, e)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="338"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.d(TAG, &quot;waitForVatReadyAndFinalize: Retrying VAT check, ${retries - 1} left&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="353"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.i(TAG, &quot;programPickerLauncher: Program copied: ${dst.name}&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="375"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.e(TAG, &quot;programPickerLauncher: Copy failed: ${e.message}&quot;, e)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="377"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="            Log.w(TAG, &quot;programPickerLauncher: Invalid TI var: ${dst.name}&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="383"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;programPickerLauncher: Parsed program: ${program.name}, size=${program.data.size} bytes&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="411"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;programPickerLauncher: Calling importProgramData with: ${dst.absolutePath}&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="413"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;programPickerLauncher: importProgramData returned: $ok&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="415"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;programPickerLauncher: Program imported: ${program.name}&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="422"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc MainActivity.kt)"
+        errorLine1="        Log.d(TAG, &quot;finalizeProgramImport: $finalized&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="426"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                Log.d(TAG, &quot;onCreateDialog: feedback_enabled = $isChecked&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="58"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                Log.d(TAG, &quot;onCreateDialog: autoSave_enabled = $isChecked&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="67"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;onCreateDialog: current_theme = $currentTheme&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="74"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                Log.d(TAG, &quot;onCreateDialog: selected_theme = $selectedTheme&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="85"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;onCreateDialog: current_palette_idx = $lcdIdx&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="94"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                Log.d(TAG, &quot;onCreateDialog: selected_palette_idx = $newIdx&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="115"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;onCreateDialog: ImportProgram clicked&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="120"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;onCreateDialog: LoadRom clicked&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="126"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;onCreateDialog: Setting up About section&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="134"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                        Log.d(TAG, &quot;onCreateDialog clicked link: ${urlSpan.url}&quot;)"
+        errorLine2="                              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="175"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.w(TAG, &quot;openUrl: failed: $url&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="199"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="        Log.d(TAG, &quot;renderRomList: found ${romFiles.size} ROMs&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="249"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="            Log.d(TAG, &quot;renderRomList: selected = ${checked.text}&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="314"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsDialog.kt)"
+        errorLine1="                Log.d(TAG, &quot;confirmAndDeleteRom: deleted = ${file.name}&quot;)"
+        errorLine2="                      ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="333"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="        Log.d(TAG, &quot;init: SharedPreferences loaded&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="44"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="            Log.d(TAG, &quot;autoSaveState = $value&quot;)"
+        errorLine2="                  ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="58"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="        Log.d(TAG, &quot;isEnabled: key=$key, value=$value&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="77"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="        Log.d(TAG, &quot;setEnabled: key=$key, value=$value&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="91"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="        Log.d(TAG, &quot;isAutoSaveEnabled = $value&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="107"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="        Log.d(TAG, &quot;setAutoSaveEnabled = $enabled&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="120"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 27 (RetroCalc SettingsHelper.kt)"
+        errorLine1="    Log.d(TAG, &quot;setCurrentPalette index=${palette.ordinal}&quot;)"
+        errorLine2="          ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsHelper.kt"
+            line="134"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc ThemeManager.kt)"
+        errorLine1="        Log.d(TAG, &quot;getCurrentTheme: Selected theme: $theme&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/ThemeManager.kt"
+            line="34"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc ThemeManager.kt)"
+        errorLine1="        Log.d(TAG, &quot;setCurrentTheme: New theme set: $theme&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/ThemeManager.kt"
+            line="45"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 25 (RetroCalc ThemeManager.kt)"
+        errorLine1="        Log.d(TAG, &quot;getStyleForTheme: Theme $themeName → Style ID: $styleId&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/ThemeManager.kt"
+            line="65"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="LongLogTag"
+        message="The logging tag can be at most 23 characters, was 24 (RetroCalc TiVarParser.kt)"
+        errorLine1="        Log.e(TAG, &quot;Ogiltig header&quot;)"
+        errorLine2="              ~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/util/TiVarParser.kt"
+            line="22"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.7.1"
+        errorLine1="}"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="102"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of com.google.android.material:material than 1.9.0 is available: 1.12.0"
+        errorLine1=""
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="103"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.constraintlayout:constraintlayout than 2.1.4 is available: 2.2.1"
+        errorLine1="dependencies {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="104"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `MainActivity` which has field `lcdView` pointing to `ImageView`); this is a memory leak"
+        errorLine1="        var instance: MainActivity? = null"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/retrocalc/app/MainActivity.kt"
+            line="35"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="        &lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;0dp&quot; android:layout_weight=&quot;1&quot;>"
+        errorLine2="                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="37"
+            column="87"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnYeq&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Y=&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="38"
+            column="145"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="            android:layout_weight=&quot;1&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="33"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `#FFFFFF` with a theme that also paints a background (inferred theme is `@style/Theme.TilemEmu.NoActionBar`)"
+        errorLine1="    android:background=&quot;#FFFFFF&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `#CC000000` with a theme that also paints a background (inferred theme is `@style/Theme.TilemEmu.NoActionBar`)"
+        errorLine1="    android:background=&quot;#CC000000&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `#FFFFFFFF` with a theme that also paints a background (inferred theme is `@style/Theme.TilemEmu.NoActionBar`)"
+        errorLine1="    android:background=&quot;#FFFFFFFF&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.button_background_color` appears to be unused"
+        errorLine1="    &lt;color name=&quot;button_background_color&quot;>#D7CCC8&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="2"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.CalcButton` appears to be unused"
+        errorLine1="&lt;style name=&quot;CalcButton&quot; parent=&quot;Widget.AppCompat.Button&quot;>"
+        errorLine2="       ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="17"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        message="This `GridLayout` layout or its `LinearLayout` parent is possibly unnecessary"
+        errorLine1="        &lt;GridLayout"
+        errorLine2="         ~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="29"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: ic_launcher_foreground.png, ic_launcher_monochrome.png">
+        <location
+            file="src/main/res/mipmap-hdpi/ic_launcher_monochrome.png"/>
+        <location
+            file="src/main/res/mipmap-hdpi/ic_launcher_foreground.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: ic_launcher_foreground.png, ic_launcher_monochrome.png">
+        <location
+            file="src/main/res/mipmap-mdpi/ic_launcher_monochrome.png"/>
+        <location
+            file="src/main/res/mipmap-mdpi/ic_launcher_foreground.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: ic_launcher_foreground.png, ic_launcher_monochrome.png">
+        <location
+            file="src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png"/>
+        <location
+            file="src/main/res/mipmap-xhdpi/ic_launcher_foreground.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: ic_launcher_foreground.png, ic_launcher_monochrome.png">
+        <location
+            file="src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png"/>
+        <location
+            file="src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: ic_launcher_foreground.png, ic_launcher_monochrome.png">
+        <location
+            file="src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png"/>
+        <location
+            file="src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnYeq&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Y=&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="38"
+            column="189"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnWindow&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;WINDOW&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="39"
+            column="196"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnZoom&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ZOOM&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="40"
+            column="192"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnTrace&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;TRACE&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="41"
+            column="194"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnGraph&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;GRAPH&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="42"
+            column="194"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn2nd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;2ND&quot;  android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="48"
+            column="191"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMode&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;MODE&quot;  android:textSize=&quot;9sp&quot;/>"
+        errorLine2="                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="49"
+            column="193"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDel&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;DEL&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="50"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnUp&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▲&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="51"
+            column="187"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDown&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▼&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="52"
+            column="189"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnAlpha&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ALPHA&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="57"
+            column="194"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnApps&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;X,T,0,n&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="58"
+            column="195"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnStat&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;STAT&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="59"
+            column="192"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLeft&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;◀&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="60"
+            column="189"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnRight&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▶&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="61"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnX1&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;x-1&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="75"
+            column="189"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSin&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;SIN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="76"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnCos&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;COS&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="77"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnTan&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;TAN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="78"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnPower&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;^&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="79"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnX2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;x2&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="84"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnComma&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;,&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="85"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnParLeft&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;(&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="86"
+            column="192"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnParRight&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;)&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="87"
+            column="193"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDiv&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;/&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="88"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLog&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;LOG&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="93"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn7&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;7&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="94"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn8&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;8&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="95"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn9&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;9&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="96"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMul&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;*&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="97"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLn&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;LN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="102"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn4&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;4&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="103"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn5&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;5&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="104"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn6&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;6&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="105"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSub&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;-&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="106"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSto&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;STO&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="111"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn1&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;1&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="112"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;2&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="113"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn3&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;3&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="114"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnAdd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;+&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="115"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnOn&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ON&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="120"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn0&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;0&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="121"
+            column="186"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDot&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;.&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="122"
+            column="188"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnChs&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;(-)&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="123"
+            column="190"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnEnter&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ENTER&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="124"
+            column="194"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``Button`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="            btn.setOnTouchListener { _, ev ->"
+        errorLine2="            ^">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="108"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="`onTouch` lambda should call `View#performClick` when a click is detected"
+        errorLine1="            btn.setOnTouchListener { _, ev ->"
+        errorLine2="                                   ^">
+        <location
+            file="src/main/java/com/retrocalc/app/KeypadBinder.kt"
+            line="108"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``RadioButton`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="            rb.setOnTouchListener { _, ev ->"
+        errorLine2="            ^">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="293"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="`onTouch` lambda should call `View#performClick` when a click is detected"
+        errorLine1="            rb.setOnTouchListener { _, ev ->"
+        errorLine2="                                  ^">
+        <location
+            file="src/main/java/com/retrocalc/app/SettingsDialog.kt"
+            line="293"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="    &lt;ImageView"
+        errorLine2="     ~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="10"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="    &lt;ImageView"
+        errorLine2="     ~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="10"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Y=&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnYeq&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Y=&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="38"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;WINDOW&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnWindow&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;WINDOW&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="39"
+            column="174"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ZOOM&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnZoom&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ZOOM&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="40"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;TRACE&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnTrace&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;TRACE&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="41"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;GRAPH&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnGraph&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;GRAPH&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="42"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;2ND&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn2nd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;2ND&quot;  android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="48"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;MODE&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMode&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;MODE&quot;  android:textSize=&quot;9sp&quot;/>"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="49"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;DEL&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDel&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;DEL&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="50"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;▲&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnUp&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▲&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                         ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="51"
+            column="170"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;▼&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDown&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▼&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="52"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ALPHA&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnAlpha&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ALPHA&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="57"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;X,T,0,n&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnApps&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;X,T,0,n&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="58"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;STAT&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnStat&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;STAT&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="59"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;◀&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLeft&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;◀&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="60"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;▶&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnRight&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;▶&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="61"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;MATH&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMath&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;MATH&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="66"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;APPS&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnApps2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;APPS&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="67"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;PRGM&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnPrgm&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;PRGM&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="68"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;VARS&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnVars&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;VARS&quot; />"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="69"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;CLEAR&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnClear&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;CLEAR&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="70"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;x-1&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnX1&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;x-1&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="75"
+            column="170"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;SIN&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSin&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;SIN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="76"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;COS&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnCos&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;COS&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="77"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;TAN&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnTan&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;TAN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="78"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;^&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnPower&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;^&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="79"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;x2&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnX2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;x2&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                         ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="84"
+            column="170"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;,&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnComma&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;,&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="85"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;(&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnParLeft&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;(&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                              ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="86"
+            column="175"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;)&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnParRight&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;)&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                               ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="87"
+            column="176"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;/&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDiv&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;/&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="88"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;LOG&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLog&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;LOG&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="93"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;7&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn7&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;7&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="94"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;8&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn8&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;8&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="95"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;9&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn9&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;9&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="96"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;*&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMul&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;*&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="97"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;LN&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLn&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;LN&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                         ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="102"
+            column="170"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;4&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn4&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;4&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="103"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;5&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn5&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;5&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="104"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;6&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn6&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;6&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="105"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;-&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSub&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;-&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="106"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;STO&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSto&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;STO&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="111"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;1&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn1&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;1&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="112"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;2&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;2&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="113"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;3&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn3&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;3&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="114"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;+&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnAdd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;+&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="115"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ON&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnOn&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ON&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                         ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="120"
+            column="170"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;0&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn0&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;0&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="121"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;.&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDot&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;.&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="122"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;(-)&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnChs&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;(-)&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="123"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ENTER&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnEnter&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_weight=&quot;1&quot; android:text=&quot;ENTER&quot; android:textSize=&quot;9sp&quot; />"
+        errorLine2="                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="124"
+            column="173"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;⚙️ Settings&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;⚙️ Settings&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="140"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;RetroCalc Settings&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;RetroCalc Settings&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="23"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Haptic feedback&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Haptic feedback&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="36"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Auto-save/load emulator state&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Auto-save/load emulator state&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="44"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Theme:&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Theme:&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="52"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Classic Theme&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Classic Theme&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="69"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Simple Theme&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Simple Theme&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="76"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;LCD colors:&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;LCD colors:&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="85"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Black / White&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Black / White&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="102"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;TI-like green / gray&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;TI-like green / gray&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="109"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Blue tint&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Blue tint&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="116"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Amber&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Amber&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="123"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Inverted&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Inverted&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="130"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;📥 Load program/app&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;📥 Load program/app&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="139"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;📂 Load ROM file&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;📂 Load ROM file&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="147"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Valid ROMs&quot;, should use `@string` resource"
+        errorLine1="    android:text=&quot;Valid ROMs&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="155"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;• TI‑73\n• TI‑76.fr\n• TI‑81\n• TI‑82\n• TI‑83 / TI‑83 Plus / TI‑83 Plus SE\n• TI‑84 Plus / TI‑84 Plus SE\n• TI‑85\n• TI‑86\n• TI‑Nspire (84+ emu)&quot;, should use `@string` resource"
+        errorLine1="    android:text=&quot;• TI‑73\n• TI‑76.fr\n• TI‑81\n• TI‑82\n• TI‑83 / TI‑83 Plus / TI‑83 Plus SE\n• TI‑84 Plus / TI‑84 Plus SE\n• TI‑85\n• TI‑86\n• TI‑Nspire (84+ emu)&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="169"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;About&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;About&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_settings.xml"
+            line="204"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;←&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnLeft&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;←&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                   ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="41"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;↑&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnUp&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;↑&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="42"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;↓&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDown&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;↓&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                   ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="43"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;→&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnRight&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;→&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="44"
+            column="117"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;DEL&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDel&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;DEL&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="47"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ON&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnOn&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;ON&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="48"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;(-)&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnChs&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;(-)&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="49"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;⚙️&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSettings&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;⚙️&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                       ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="50"
+            column="120"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;%&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnPercent&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;%&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                      ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="54"
+            column="119"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;x²&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnPower&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;x²&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                    ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="55"
+            column="117"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;√&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSqrt&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;√&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                   ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="56"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;/&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDiv&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;/&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="57"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;7&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn7&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;7&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="60"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;8&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn8&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;8&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="61"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;9&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn9&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;9&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="62"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;×&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnMul&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;×&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="63"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;4&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn4&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;4&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="66"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;5&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn5&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;5&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="67"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;6&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn6&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;6&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="68"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;−&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnSub&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;−&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="69"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;1&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn1&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;1&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="72"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;2&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn2&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;2&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="73"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;3&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn3&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;3&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="74"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;+&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnAdd&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;+&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="75"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;0&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn0&quot; style=&quot;@style/RoundedKeypadButton&quot; android:text=&quot;0&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="78"
+            column="114"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;.&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnDot&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;.&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                  ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="79"
+            column="115"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;C&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnClear&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;C&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="80"
+            column="117"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;=&quot;, should use `@string` resource"
+        errorLine1="            &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btnEnter&quot; style=&quot;@style/RoundedOtherButton&quot; android:text=&quot;=&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;0dp&quot; android:layout_rowWeight=&quot;1&quot; android:layout_columnWeight=&quot;1&quot; android:layout_margin=&quot;4dp&quot; android:textSize=&quot;16sp&quot; />"
+        errorLine2="                                                                                                                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/simple_theme.xml"
+            line="81"
+            column="117"/>
+    </issue>
+
+</issues>
