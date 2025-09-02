@@ -33,7 +33,7 @@ object KeypadBinder {
         R.id.btnComma to "EE", R.id.btnPower to "π", R.id.btnX1 to "MATRIX",
         R.id.btnX2 to "√", R.id.btnYeq to "Stat Plot", R.id.btnWindow to "TBLSET",
         R.id.btnZoom to "FORMAT", R.id.btnTrace to "CALC", R.id.btnGraph to "TABLE",
-        R.id.btnApps2 to "ANGLE"
+        R.id.btnApps2 to "ANGLE", R.id.btnSto to "RCL", R.id.btnOn to "CONF"
     )
 
     private val alphaLabels = mapOf(
