@@ -8,10 +8,11 @@ import android.os.Vibrator
 import android.util.Log
 import android.view.MotionEvent
 import android.widget.Button
+import com.retrocalc.app.jni.TilemJniBridge
 
 object KeypadBinder {
 
-    private const val TAG = "RetroCalc KeypadBinder.kt"
+    private const val TAG = "RetroCalc KeypadBinder"
 
     private enum class ModifierState { SECOND, ALPHA }
 
@@ -19,6 +20,13 @@ object KeypadBinder {
     private var lockedModifier: ModifierState? = null
 
     private val defaultTextMap = mutableMapOf<Int, String>()
+
+    private fun sendKey(keyCode: Int) {
+        Log.d(TAG, "sendKey: keyCode=$keyCode")
+        TilemJniBridge.pressOnly(keyCode)
+        Thread.sleep(25)
+        TilemJniBridge.releaseOnly(keyCode)
+    }
 
     private val secondLabels = mapOf(
         R.id.btn0 to "Catalog", R.id.btn1 to "L1", R.id.btn2 to "L2", R.id.btn3 to "L3",
@@ -84,7 +92,7 @@ object KeypadBinder {
     )
 
     fun setup(activity: Activity, pressKey: (Int) -> Unit) {
-        Log.d(TAG, "setup: Initializing keypad with ${keyMap.size} keys")
+        Log.d(TAG, "setup: Initializing keypad")
         val vibrator = activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
         resetDefaultButtonTexts(activity)
@@ -92,13 +100,12 @@ object KeypadBinder {
 
         fun vibrateIfEnabled() {
             if (SettingsHelper.isEnabled(activity, "feedback_enabled")) {
-                Log.d(TAG, "setup vibrateIfEnabled: Feedback enabled → vibrating")
+                Log.d(TAG, "vibrateIfEnabled: Vibrating...")
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    vibrator.vibrate(
-                        VibrationEffect.createOneShot(30, VibrationEffect.DEFAULT_AMPLITUDE)
-                    )
+                    vibrator.vibrate(VibrationEffect.createOneShot(30, VibrationEffect.DEFAULT_AMPLITUDE))
                 } else {
-                    @Suppress("DEPRECATION") vibrator.vibrate(30)
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(30)
                 }
             }
         }
@@ -108,70 +115,124 @@ object KeypadBinder {
             btn.setOnTouchListener { _, ev ->
                 if (ev.action != MotionEvent.ACTION_DOWN) return@setOnTouchListener true
 
+                Log.d(TAG, "Button pressed: id=$buttonId → key=$keyCode")
+
                 when (buttonId) {
                     R.id.btn2nd -> {
-                        pendingModifier =
-                            if (pendingModifier == ModifierState.SECOND) null else ModifierState.SECOND
-                        Log.d(TAG, "setup 2ND pressed → pending=$pendingModifier, locked=$lockedModifier")
+                        Log.d(TAG, "2ND pressed: pending=$pendingModifier, locked=$lockedModifier")
+
+                        when {
+                            lockedModifier == ModifierState.ALPHA -> {
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                Thread.sleep(10)
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                Thread.sleep(25)
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_2ND)
+                                Thread.sleep(25)
+
+                                pendingModifier = ModifierState.SECOND
+                                lockedModifier = ModifierState.ALPHA
+
+                                Log.d(TAG, "2ND: Within ALPHA lock → temporary SECOND (ALPHA lock preserved)")
+                            }
+
+                            pendingModifier == ModifierState.SECOND -> {
+                                Log.d(TAG, "2ND: Double press → releasing and clearing state")
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_2ND)
+                                Thread.sleep(25)
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_2ND)
+                                Thread.sleep(25)
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_2ND)
+
+                                pendingModifier = null
+                                lockedModifier = null
+                            }
+
+                            else -> {
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_2ND)
+                                pendingModifier = ModifierState.SECOND
+                                Log.d(TAG, "2ND: First press → SECOND active")
+                            }
+                        }
+
                         applyUi(activity)
                         vibrateIfEnabled()
                         true
                     }
 
                     R.id.btnAlpha -> {
-                        if (pendingModifier == ModifierState.SECOND) {
-                            lockedModifier = ModifierState.ALPHA
-                            pendingModifier = null
-                        } else if (lockedModifier == ModifierState.ALPHA) {
-                            lockedModifier = null
-                        } else if (pendingModifier == ModifierState.ALPHA) {
-                            pendingModifier = null
-                        } else {
-                            pendingModifier = ModifierState.ALPHA
+                        Log.d(TAG, "ALPHA pressed: pending=$pendingModifier, locked=$lockedModifier")
+
+                        when {
+                            pendingModifier == ModifierState.SECOND -> {
+                                Log.d(TAG, "ALPHA: 2ND was pending → Locking ALPHA, releasing 2ND")
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_2ND)
+                                lockedModifier = ModifierState.ALPHA
+                                pendingModifier = null
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                            }
+
+                            pendingModifier == ModifierState.ALPHA || lockedModifier == ModifierState.ALPHA -> {
+                                Log.d(TAG, "ALPHA: Double press → releasing")
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                Thread.sleep(10)
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                Thread.sleep(25)
+                                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                pendingModifier = null
+                                lockedModifier = null
+                            }
+
+                            else -> {
+                                Log.d(TAG, "ALPHA: First press → Activating pending ALPHA")
+                                TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                                pendingModifier = ModifierState.ALPHA
+                            }
                         }
-                        Log.d(TAG, "setup ALPHA pressed → pending=$pendingModifier, locked=$lockedModifier")
+
                         applyUi(activity)
                         vibrateIfEnabled()
                         true
                     }
 
                     R.id.btnClear -> {
+                        TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_2ND)
+                        TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
                         pendingModifier = null
                         lockedModifier = null
-                        Log.d(TAG, "setup CLEAR pressed → reset modifiers")
+                        Log.d(TAG, "CLEAR pressed: Resetting modifiers")
                         applyUi(activity)
                         pressKey(TilemKeycodes.TILEM_KEY_CLEAR)
                         vibrateIfEnabled()
                         true
                     }
+
                     R.id.btnOn -> {
                         if (pendingModifier == ModifierState.SECOND) {
                             pendingModifier = null
-                            // Launch settings dialog
-                            val fm = (activity as? MainActivity)?.supportFragmentManager
-                            if (fm != null) {
-                                SettingsDialog().show(fm, "settings")
-                                Log.d(TAG, "setup: 2ND+ON → opening SettingsDialog")
-                            } else {
-                                Log.w(TAG, "setup: could not get supportFragmentManager")
+                            (activity as? MainActivity)?.supportFragmentManager?.let {
+                                SettingsDialog().show(it, "settings")
+                                Log.d(TAG, "2ND + ON → Opening settings dialog")
                             }
                             applyUi(activity)
                             vibrateIfEnabled()
                             return@setOnTouchListener true
                         }
 
-                        // Normal ON key press
                         pressKey(TilemKeycodes.TILEM_KEY_ON)
                         vibrateIfEnabled()
                         true
                     }
+
                     else -> {
                         if (buttonId in MENU_BREAK_KEYS && lockedModifier == ModifierState.ALPHA) {
-                            Log.d(TAG, "setup Menu button $buttonId breaks ALPHA lock")
+                            Log.d(TAG, "Menu key breaks ALPHA lock: $buttonId")
                             lockedModifier = null
                             applyUi(activity)
                         }
-                        handleModifiedPress(activity, pressKey, buttonId, keyCode)
+                        handleModifiedPress(activity, keyCode)
                         vibrateIfEnabled()
                         true
                     }
@@ -180,8 +241,42 @@ object KeypadBinder {
         }
     }
 
+    private fun handleModifiedPress(activity: Activity, keyCode: Int) {
+        val active = pendingModifier ?: lockedModifier
+        Log.d(TAG, "handleModifiedPress: key=$keyCode activeModifier=$active")
+
+        when (active) {
+            ModifierState.SECOND -> {
+                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_2ND)
+                Thread.sleep(25)
+                sendKey(keyCode)
+                pendingModifier = null
+
+                if (lockedModifier == ModifierState.ALPHA) {
+                    TilemJniBridge.pressOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                    Log.d(TAG, "Restoring ALPHA lock after 2ND")
+                }
+            }
+
+            ModifierState.ALPHA -> {
+                TilemJniBridge.releaseOnly(TilemKeycodes.TILEM_KEY_ALPHA)
+                sendKey(keyCode)
+                if (pendingModifier == ModifierState.ALPHA) {
+                    pendingModifier = null
+                    Log.d(TAG, "Releasing ALPHA pending")
+                }
+            }
+
+            null -> {
+                sendKey(keyCode)
+            }
+        }
+
+        applyUi(activity)
+    }
+
     private fun applyUi(activity: Activity) {
-        Log.d(TAG, "applyUi: Updating labels and modifier indicators")
+        Log.d(TAG, "applyUi: Updating key labels and indicators")
         updateKeyLabels(activity, pendingModifier ?: lockedModifier)
         updateModifierIndicators(activity)
     }
@@ -193,41 +288,8 @@ object KeypadBinder {
             pendingModifier == ModifierState.ALPHA || lockedModifier == ModifierState.ALPHA
     }
 
-    private fun handleModifiedPress(
-        activity: Activity,
-        pressKey: (Int) -> Unit,
-        buttonId: Int,
-        keyCode: Int
-    ) {
-        val active = pendingModifier ?: lockedModifier
-        Log.d(TAG, "handleModifiedPress: button=$buttonId key=$keyCode modifier=$active")
-
-        when (active) {
-            ModifierState.SECOND -> {
-                pressKey(TilemKeycodes.TILEM_KEY_2ND)
-                pressKey(keyCode)
-                Log.d(TAG, "handleModifiedPress: Sent 2ND + $keyCode")
-                if (pendingModifier == ModifierState.SECOND) pendingModifier = null
-            }
-
-            ModifierState.ALPHA -> {
-                pressKey(TilemKeycodes.TILEM_KEY_ALPHA)
-                pressKey(keyCode)
-                Log.d(TAG, "handleModifiedPress: Sent ALPHA + $keyCode")
-                if (pendingModifier == ModifierState.ALPHA) pendingModifier = null
-            }
-
-            null -> {
-                pressKey(keyCode)
-                Log.d(TAG, "handleModifiedPress: Sent $keyCode")
-            }
-        }
-
-        applyUi(activity)
-    }
-
     private fun updateKeyLabels(activity: Activity, modifier: ModifierState?) {
-        Log.d(TAG, "updateKeyLabels: Applying labels for modifier=$modifier")
+        Log.d(TAG, "updateKeyLabels: modifier=$modifier")
         keyMap.keys.forEach { id ->
             val button = activity.findViewById<Button>(id)
             val txt = when (modifier) {
@@ -240,7 +302,7 @@ object KeypadBinder {
     }
 
     fun resetDefaultButtonTexts(activity: Activity) {
-        Log.d(TAG, "resetDefaultButtonTexts: Caching original button labels")
+        Log.d(TAG, "resetDefaultButtonTexts")
         keyMap.keys.forEach { buttonId ->
             activity.findViewById<Button>(buttonId)?.let { button ->
                 defaultTextMap[buttonId] = button.text.toString()

@@ -329,7 +329,7 @@ Java_com_retrocalc_app_jni_TilemJniBridge_startEmulator(JNIEnv* env, jobject, js
 
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_retrocalc_app_MainActivity_pressKey(JNIEnv*, jobject, jint keycode) {
+Java_com_retrocalc_app_jni_TilemJniBridge_pressKey(JNIEnv*, jobject, jint keycode) {
     if (!calc) return;
     tilem_press_key(calc, keycode);
     usleep(30000);
@@ -337,13 +337,13 @@ Java_com_retrocalc_app_MainActivity_pressKey(JNIEnv*, jobject, jint keycode) {
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_retrocalc_app_MainActivity_pressOnly(JNIEnv*, jobject, jint keycode) {
+Java_com_retrocalc_app_jni_TilemJniBridge_pressOnly(JNIEnv*, jobject, jint keycode) {
     if (!calc) return;
     tilem_press_key(calc, keycode);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_retrocalc_app_MainActivity_releaseOnly(JNIEnv*, jobject, jint keycode) {
+Java_com_retrocalc_app_jni_TilemJniBridge_releaseOnly(JNIEnv*, jobject, jint keycode) {
     if (!calc) return;
     tilem_release_key(calc, keycode);
 }
@@ -429,7 +429,56 @@ Java_com_retrocalc_app_jni_TilemJniBridge_sendProgramToEmulator(
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_sendFileToEmulator(JNIEnv* env, jclass, jstring jpath)
+{
+    if (!globalCalc) return JNI_FALSE;
+
+    const char* path = env->GetStringUTFChars(jpath, nullptr);
+
+    // Öppna filen
+    FILE* f = fopen(path, "rb");
+    if (!f) {
+        env->ReleaseStringUTFChars(jpath, path);
+        return JNI_FALSE;
+    }
+
+    fseek(f, 0, SEEK_END);
+    long size = ftell(f);
+    fseek(f, 0, SEEK_SET);
+
+    if (size <= 0 || size > 65535) {
+        fclose(f);
+        env->ReleaseStringUTFChars(jpath, path);
+        return JNI_FALSE;
+    }
+
+    std::vector<uint8_t> buffer(size);
+    fread(buffer.data(), 1, size, f);
+    fclose(f);
+    env->ReleaseStringUTFChars(jpath, path);
+
+    // Nu: använd emulatorns var-import-funktioner
+    // Förslag: använd tilem_var_import (finns i tilem_compat.h)
+
+    // bool success = tilem_var_import(globalCalc, buffer.data(), (uint16_t)size);
+
+//    return success ? JNI_TRUE : JNI_FALSE;
+}
+
+
+
+extern "C" JNIEXPORT jboolean JNICALL
 Java_com_retrocalc_app_jni_TilemJniBridge_isEmulatorRunning(JNIEnv *, jobject) {
     LOGE("Java_com_retrocalc_app_jni_TilemJniBridge_isEmulatorRunning: globalCalc=%p", globalCalc);
     return (globalCalc != nullptr) ? JNI_TRUE : JNI_FALSE;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_keepCalculatorAwake(JNIEnv*, jclass) {
+    if (!globalCalc) return;
+    LOGD("Java_com_retrocalc_app_jni_TilemJniBridge_keepCalculatorAwake: globalCalc=%p", globalCalc);
+    tilem_user_timers_reset(globalCalc);
+    tilem_press_key(globalCalc, TILEM_KEY_ON);
+    usleep(25 * 1000); // 10 ms delay
+    tilem_release_key(globalCalc, TILEM_KEY_ON);
 }

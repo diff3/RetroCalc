@@ -48,6 +48,15 @@ class MainActivity : AppCompatActivity() {
     
     private var frameCounter = 0
 
+    private val keepAwakeHandler = Handler(Looper.getMainLooper())
+    private val keepAwakeRunnable = object : Runnable {
+        override fun run() {
+            TilemJniBridge.keepCalculatorAwake()
+            keepAwakeHandler.postDelayed(this, 30000) // var 30:e sekund
+        }
+    }
+
+
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == PREFS_KEY_PALETTE) {
             val idx = prefs.getInt(PREFS_KEY_PALETTE, LcdPalette.TI_MONO.ordinal)
@@ -60,7 +69,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // external fun validateRom(romPath: String): Boolean
-    external fun pressKey(keyCode: Int)
+    // external fun pressKey(keyCode: Int)
     // external fun pressOnly(keyCode: Int)
     // external fun releaseOnly(keyCode: Int)
     // external fun getRomModelId(romPath: String): Char
@@ -108,6 +117,7 @@ LcdUtils.lcdFrameReceiver = { data ->
 
 override fun onStart() {
     val currentPalette = SettingsHelper.getCurrentPalette(this)
+    keepAwakeHandler.post(keepAwakeRunnable)
 
     super.onStart()
     Log.d(TAG, "onStart: Invoked")
@@ -161,6 +171,7 @@ fun trySaveStateIfReady() {
         if (SettingsHelper.autoSaveState) {
             trySaveStateIfReady()
         }
+        keepAwakeHandler.removeCallbacks(keepAwakeRunnable)
         TilemJniBridge.stopEmulator()
         isEmulatorRunning = false
         super.onStop()
@@ -185,7 +196,7 @@ fun trySaveStateIfReady() {
 
         KeypadBinder.setup(this) { code ->
             Log.d(TAG, "loadThemeLayout KeypadBinder: pressed key $code")
-            pressKey(code)
+                TilemJniBridge.sendKey(code)
         }
 
         TilemJniBridge.nativeSetCallback()
@@ -245,7 +256,7 @@ fun startIfRomValid() {
 
         // Tryck på ON-knapp efter state
         Thread.sleep(100)
-        pressKey(TilemKeycodes.TILEM_KEY_ON)
+        TilemJniBridge.pressKey(TilemKeycodes.TILEM_KEY_ON)
         Log.d(TAG, "startIfRomValid: ON key pressed")
 
         emulatorIsReady = true
@@ -359,6 +370,57 @@ private fun waitForVatReadyAndFinalize(fileName: String, retries: Int = 20) {
 }
 
 private val programPickerLauncher =
+    registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+
+        val fileName = RomUtils.getFileNameFromUri(this, uri)
+            ?: "prog_${System.currentTimeMillis()}.8xp"
+        val dst = File(filesDir, fileName)
+
+        try {
+            contentResolver.openInputStream(uri)?.use { input ->
+                dst.outputStream().use { output -> input.copyTo(output) }
+            }
+            Log.i(TAG, "programPickerLauncher: Program copied: ${dst.name}")
+        } catch (e: Exception) {
+            Log.e(TAG, "programPickerLauncher: Copy failed: ${e.message}", e)
+            Toast.makeText(this, "Import failed (copy error)", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+
+        if (!RomUtils.isLikelyTiVar(dst)) {
+            Log.w(TAG, "programPickerLauncher: Invalid TI var: ${dst.name}")
+            dst.delete()
+            Toast.makeText(this, "Not a TI program/var file", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+
+        val timeoutMs = 2000
+        val startTime = System.currentTimeMillis()
+
+        while (!TilemJniBridge.isEmulatorRunning()) {
+            if (System.currentTimeMillis() - startTime > timeoutMs) {
+                Toast.makeText(this, "Emulator not ready. Try again.", Toast.LENGTH_LONG).show()
+                return@registerForActivityResult
+            }
+            Thread.sleep(50)
+        }
+
+        Log.d(TAG, "programPickerLauncher: Sending file to emulator: ${dst.absolutePath}")
+        val ok = TilemJniBridge.sendFileToEmulator(dst.absolutePath)
+        Log.d(TAG, "sendFileToEmulator returned: $ok")
+
+        if (!ok) {
+            Toast.makeText(this, "Import failed (send error)", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+
+        Toast.makeText(this, "Program sent: ${dst.name}", Toast.LENGTH_LONG).show()
+        Log.d(TAG, "Program sent successfully: ${dst.name}")
+    }
+
+
+private val programPickerLauncher_old =
     registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
 
