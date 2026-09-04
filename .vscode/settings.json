@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        "*.embeddedhtml": "html",
+        "*.def": "bpdlang",
+        "mutex": "cpp",
+        "shared_mutex": "cpp",
+        "chrono": "cpp",
+        "functional": "cpp",
+        "__locale": "cpp",
+        "ios": "cpp",
+        "compare": "cpp",
+        "cstdint": "cpp"
+    }
+}

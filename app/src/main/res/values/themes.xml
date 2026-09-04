@@ -1,4 +1,3 @@
 <resources>
     <style name="ClassicTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
-    <style name="SimpleTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
 </resources>

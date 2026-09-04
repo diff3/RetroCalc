@@ -9,6 +9,9 @@
 extern "C" {
 #endif
 
+
+extern TilemCalc* globalCalc;  
+
 void send_lcd_frame(TilemCalc* calc, JNIEnv* env);
 
 /**
@@ -32,6 +35,7 @@ bool tilem_save_state(const char* path);
  * @return true if loading was successful, false otherwise.
  */
 bool tilem_load_state(const char* path);
+
 
 #ifdef __cplusplus
 }

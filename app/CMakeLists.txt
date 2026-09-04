@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.22.1)
 project("retrocalc")
 
+# ✅ Modern C++ med STL
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_ANDROID_STL_TYPE c++_static)
+
+
 set(PACKAGE_VERSION "1.0")
 add_definitions(-DPACKAGE_VERSION="${PACKAGE_VERSION}")
 add_definitions(-DRETROCALC_INTERNAL)  # Tidigare: -DTILEM_INTERNAL
@@ -9,6 +16,7 @@ add_definitions(-DRETROCALC_INTERNAL)  # Tidigare: -DTILEM_INTERNAL
 file(GLOB_RECURSE TILEM_WRAPPER      "src/main/cpp/wrapper/*.cpp")
 file(GLOB_RECURSE TILEM_EMU          "src/main/c/emu/*.c")
 file(GLOB_RECURSE TILEM_C_COMPAT     "src/main/cpp/common/c_compat/*.c")
+
 file(GLOB_RECURSE TILEM_CPP_COMMON   "src/main/cpp/common/cpp/*.cpp")
 file(GLOB_RECURSE TILEM_WRAPPER_C    "src/main/cpp/wrapper/*.c")
 
@@ -18,7 +26,6 @@ list(APPEND TILEM_SOURCES
     ${TILEM_C_COMPAT}
     ${TILEM_CPP_COMMON}
     src/main/cpp/wrapper/tilem_jni_state.cpp
-    # src/main/cpp/native-lib.cpp
 )
 
 # libraries

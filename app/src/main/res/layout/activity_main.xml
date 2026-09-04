@@ -1,140 +1,314 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:orientation="vertical"
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:padding="12dp"
-android:background="#263544">
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:background="#263544">
 
-
-<!-- LCD display -->
-<ImageView
-android:id="@+id/lcdView"
-android:layout_width="match_parent"
-android:layout_height="226dp"
-android:adjustViewBounds="true"
-android:scaleType="fitCenter"
-android:layout_marginBottom="12dp"
-android:background="#dde7da" />
-
-<LinearLayout
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:orientation="vertical">
-
-
-<!-- Row 1 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.75">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnYeq" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Y=" android:textSize="9sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnWindow" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="WINDOW" android:textSize="9sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnZoom" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="ZOOM" android:textSize="9sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTrace" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="TRACE" android:textSize="9sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnGraph" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="GRAPH" android:textSize="9sp" android:backgroundTint="#c6cdd3" />
-</LinearLayout>
-
-
-<!-- Row 2 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn2nd" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="2ND" android:textSize="13sp" android:backgroundTint="#6384B9" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMode" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="MODE" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDel" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="DEL" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnUp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="▲" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDown" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="▼" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-</LinearLayout>
-
-
-<!-- Row 3 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAlpha" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="ALPHA" android:textSize="13sp" android:backgroundTint="#7FBA69" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnApps" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="X,T,0,n" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnStat" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="STAT" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLeft" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="◀" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRight" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="▶" android:textSize="13sp" android:backgroundTint="#c6cdd3" />
-</LinearLayout>
-
-      <!-- Row 4 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"   android:layout_marginTop="5dp">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMath" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="MATH" android:textSize="13sp" android:background="#CFD8DC" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnApps2" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="APPS" android:textSize="13sp" android:background="#CFD8DC" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPrgm" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="PRGM" android:textSize="13sp" android:background="#CFD8DC" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnVars" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="VARS" android:textSize="13sp" android:background="#CFD8DC" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnClear" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="CLEAR" android:textSize="13sp" android:background="#FFCDD2" />
-</LinearLayout>
-
-
-<!-- Row 5 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnX1" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="x-1" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSin" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="SIN" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnCos" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="COS" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTan" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="TAN" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPower" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="^" android:textSize="20sp" android:background="#CFD8DC" />
-</LinearLayout>
-
-
-<!-- Row 6 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnX2" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="x2" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnComma" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="," android:textSize="20sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnParLeft" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="(" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnParRight" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text=")" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDiv" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="/" android:textSize="20sp" android:background="#CFD8DC" />
-</LinearLayout>
-
-
-<!-- Row 7 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLog" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="LOG" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn7" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="7" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn8" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="8" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn9" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="9" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMul" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="*" android:textSize="20sp" android:background="#CFD8DC" />
-</LinearLayout>
-
-
-<!-- Row 8 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLn" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="LN" android:textSize="13sp" android:background="#ECEFF1" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn4" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="4" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn5" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="5" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn6" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="6" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSub" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="-" android:textSize="20sp" android:background="#CFD8DC" />
-</LinearLayout>
-
-
-<!-- Row 9 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSto" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_margin="1dp" android:layout_weight="1" android:text="STO" android:textSize="13sp" android:background="#CFD8DC" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="1" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="2" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="3" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAdd" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="+" android:textSize="20sp" android:background="#CFD8DC" />
-</LinearLayout>
-
-
-<!-- Row 10 -->
-<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="ON" android:textSize="13sp" android:background="#B2EBF2" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btn0" android:layout_width="0dp" android:textAllCaps="false" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="0" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="." android:textSize="25sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnChs" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="(-)" android:textSize="16sp" android:background="#FFFFFF" />
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/btnEnter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="1dp" android:layout_weight="1" android:text="ENTER" android:textSize="13sp" android:background="#CFD8DC" />
-</LinearLayout>
-    </LinearLayout>
-
-     <!-- Settings row 
-    <LinearLayout
+    <!-- LCD display -->
+    <ImageView
+        android:id="@+id/lcdView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginTop="4dp"
-        android:padding="4dp">
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnSettings"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="⚙️ Settings"
-            android:backgroundTint="#b0b9ba" />
-    </LinearLayout> -->
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:background="#dde7da"
+        android:padding="1dp"
+        android:layout_marginBottom="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Row 1 -->
+        <LinearLayout style="@style/CalcRowSmallButtons" android:layout_weight="0.80">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnYeq" 
+                style="@style/CalcButton.GraySmall" 
+                android:text="Y=" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnWindow" 
+                style="@style/CalcButton.GraySmall" 
+                android:text="WINDOW" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnZoom" 
+                style="@style/CalcButton.GraySmall" 
+                android:text="ZOOM" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnTrace" 
+                style="@style/CalcButton.GraySmall" 
+                android:text="TRACE" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnGraph" 
+                style="@style/CalcButton.GraySmall" 
+                android:text="GRAPH" />
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout style="@style/CalcRowSmallButtons">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn2nd" 
+                style="@style/CalcButton.Second" 
+                android:text="2ND" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnMode" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="MODE" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnDel" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="DEL" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnUp" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="▲" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnDown" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="▼" />
+        </LinearLayout>
+
+        <!-- Row 3 -->
+        <LinearLayout style="@style/CalcRowSmallButtons">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnAlpha" 
+                style="@style/CalcButton.Alpha" 
+                android:text="ALPHA" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnApps" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="X,T,Ø,n" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnStat" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="STAT" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnLeft" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="◀" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnRight" 
+                style="@style/CalcButton.GrayMedium" 
+                android:text="▶" />
+        </LinearLayout>
+
+        <!-- Row 4 -->
+        <LinearLayout style="@style/CalcRow" android:layout_marginTop="5dp">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnMath" 
+                style="@style/CalcButton.Gray" 
+                android:text="MATH" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnApps2" 
+                style="@style/CalcButton.Gray" 
+                android:text="APPS" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnPrgm" 
+                style="@style/CalcButton.Gray" 
+                android:text="PRGM" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnVars" 
+                style="@style/CalcButton.Gray" 
+                android:text="VARS" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnClear" 
+                style="@style/CalcButton.Clear" 
+                android:text="CLEAR" />
+        </LinearLayout>
+
+        <!-- Row 5 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnX1" 
+                style="@style/CalcButton.LightGray" 
+                android:text="x-1" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnSin" 
+                style="@style/CalcButton.LightGray" 
+                android:text="SIN" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnCos" 
+                style="@style/CalcButton.LightGray" 
+                android:text="COS" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnTan" 
+                style="@style/CalcButton.LightGray" 
+                android:text="TAN" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnPower" 
+                style="@style/CalcButton.Operation" 
+                android:text="^" 
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 6 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnX2" 
+                style="@style/CalcButton.LightGray" 
+                android:text="x2" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnComma" 
+                style="@style/CalcButton.LightGray" 
+                android:text="," />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnParLeft" 
+                style="@style/CalcButton.LightGray" 
+                android:text="(" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnParRight" 
+                style="@style/CalcButton.LightGray" 
+                android:text=")" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnDiv" 
+                style="@style/CalcButton.Operation" 
+                android:text="/" 
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 7 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnLog" 
+                style="@style/CalcButton.LightGray" 
+                android:text="LOG" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn7" 
+                style="@style/CalcButton.White" 
+                android:text="7" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn8" 
+                style="@style/CalcButton.White" 
+                android:text="8" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn9" 
+                style="@style/CalcButton.White" 
+                android:text="9" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnMul" 
+                style="@style/CalcButton.Operation" 
+                android:text="*" 
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 8 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnLn" 
+                style="@style/CalcButton.LightGray"
+                android:text="LN" />
+            
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn4" 
+                style="@style/CalcButton.White" 
+                android:text="4" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn5" 
+                style="@style/CalcButton.White" 
+                android:text="5" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn6" 
+                style="@style/CalcButton.White" 
+                android:text="6"  />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnSub" 
+                style="@style/CalcButton.Operation" 
+                android:text="-" 
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 9 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnSto" 
+                style="@style/CalcButton.Gray" 
+                android:text="STO" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn1" 
+                style="@style/CalcButton.White" 
+                android:text="1" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn2"
+                style="@style/CalcButton.White" 
+                android:text="2" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn3"
+                style="@style/CalcButton.White" 
+                android:text="3" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAdd"
+                style="@style/CalcButton.Operation" 
+                android:text="+" />
+        </LinearLayout>
+
+        <!-- Row 10 -->
+        <LinearLayout style="@style/CalcRow">
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnOn"   
+                style="@style/CalcButton.Highlight" 
+                android:text="ON" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btn0" 
+                style="@style/CalcButton.White"
+                android:text="0" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnDot" 
+                style="@style/CalcButton.White" 
+                android:text="." 
+                android:textSize="25sp" />
+            
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnChs" 
+                style="@style/CalcButton.White"  
+                android:text="(-)" />
+
+            <androidx.appcompat.widget.AppCompatButton 
+                android:id="@+id/btnEnter" 
+                style="@style/CalcButton.Operation" 
+                android:text="ENTER" 
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

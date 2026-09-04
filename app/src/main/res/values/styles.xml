@@ -1,25 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.TilemEmu.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar"></style>
+    <style name="CalcButton.Base" parent="Widget.AppCompat.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">1dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:textSize">13sp</item>
+    </style>
 
-<style name="RoundedKeypadButton">
-    <item name="android:background">@drawable/rounded_digit_button</item>
-    <item name="android:textColor">#000000</item>
-    <item name="android:padding">16dp</item>
-</style>
+    <style name="CalcRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
 
-<style name="RoundedOtherButton">
-    <item name="android:background">@drawable/rounded_other_button</item>
-    <item name="android:textColor">#000000</item>
-    <item name="android:padding">16dp</item>
-    <item name="android:textSize">16sp</item>
-</style>
+    <style name="CalcRowSmallButtons">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">-5dp</item>
+        <item name="android:paddingEnd">-5dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+    </style>
 
-<style name="CalcButton" parent="Widget.AppCompat.Button">
-    <item name="android:layout_width">0dp</item>
-    <item name="android:layout_height">40dp</item>
-    <item name="android:layout_weight">1</item>
-    <item name="android:textSize">8sp</item>
-    <item name="android:layout_margin">2dp</item>
+    <style name="CalcButton.Second" parent="CalcButton.Base">
+        <item name="android:backgroundTint">@color/btn_blue</item>
+    </style>
 
-</style>
+    <style name="CalcButton.Alpha" parent="CalcButton.Base">
+        <item name="android:backgroundTint">@color/btn_green</item>
+    </style>
+
+    <style name="CalcButton.GraySmall" parent="CalcButton.Base">
+        <item name="android:layout_margin">0dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:backgroundTint">@color/btn_gray</item>
+    </style>
+
+    <style name="CalcButton.Gray" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_gray</item>
+    </style>
+
+    <style name="CalcButton.GrayMedium" parent="CalcButton.Base">
+        <item name="android:backgroundTint">@color/btn_gray</item>
+    </style>
+
+    <style name="CalcButton.Clear" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_red</item>
+    </style>
+
+    <style name="CalcButton.White" parent="CalcButton.Base">
+        <item name="android:textSize">16sp</item>
+        <item name="android:background">@color/btn_white</item>
+    </style>
+
+    <style name="CalcButton.LightGray" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_lightgray</item>
+    </style>
+
+    <style name="CalcButton.Operation" parent="CalcButton.Base">
+        <item name="android:textSize">20sp</item>
+        <item name="android:background">@color/btn_darkgray</item>
+    </style>
+
+    <style name="CalcButton.Highlight" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_teal</item>
+    </style>
+
+    <style name="CalcButton.Delete" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_red</item>
+    </style>
+    
+    <style name="CalcButton.On" parent="CalcButton.Base">
+        <item name="android:background">@color/btn_teal</item>
+    </style>
+
 </resources>

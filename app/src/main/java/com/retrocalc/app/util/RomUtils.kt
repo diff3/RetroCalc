@@ -143,42 +143,57 @@ private fun showToast(context: Context, message: String) {
     // Emulator State Handling
     // =========================
 
-fun saveEmulatorState(context: Context) {
+/** Absolute path of the current ROM's ".state" file, or null if no ROM is set. */
+private fun statePathFor(context: Context): String? {
     val prefs = context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
-    val romPath = prefs.getString("current_rom", null)
+    val romPath = prefs.getString("current_rom", null) ?: return null
+    val fileName = File(romPath).name
+    return File(context.filesDir, "$fileName.state").absolutePath
+}
 
-    if (romPath == null) {
+/**
+ * Forced save. The native side writes "<state>.tmp", fsyncs and verifies it,
+ * preserves the previous good file as "<state>.bak", then atomically renames
+ * the verified file into place. An interrupted/failed save never damages the
+ * last working state.
+ */
+fun saveEmulatorState(context: Context) {
+    val statePath = statePathFor(context) ?: run {
         Log.e(TAG, "saveEmulatorState: No active ROM set")
         showToast(context, "No active ROM")
         return
     }
-
-    val fileName = File(romPath).name
-    val statePath = File(context.filesDir, "$fileName.state").absolutePath
-
-    Log.i(TAG, "saveEmulatorState: Saving state to: $statePath")
     val success = TilemJniBridge.saveState(statePath)
-    Log.i(TAG, "saveEmulatorState: State saved: $success")
+    Log.i(TAG, "saveEmulatorState: committed=$success ($statePath)")
 }
 
-
-fun loadEmulatorState(context: Context): Boolean {
-    val prefs = context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
-    val romPath = prefs.getString("current_rom", null) ?: return false
-
-    val fileName = File(romPath).name
-    val stateFile = File(context.filesDir, "$fileName.state")
-
-if (!stateFile.exists()) {
-    Log.w(TAG, "loadEmulatorState: No saved state found for ${stateFile.name}")
-    return false
+/**
+ * Autosave hook: only writes when the emulator state changed since the last
+ * successful save (native dirty flag). Safe to call frequently. Returns true
+ * when the on-disk state is up to date afterwards.
+ */
+fun autosaveEmulatorStateIfDirty(context: Context): Boolean {
+    val statePath = statePathFor(context) ?: return false
+    val ok = TilemJniBridge.autosaveIfDirty(statePath)
+    Log.d(TAG, "autosaveEmulatorStateIfDirty: ok=$ok")
+    return ok
 }
 
-val success = TilemJniBridge.loadState(stateFile.absolutePath)
-Log.i(TAG, "loadEmulatorState: State loaded: $success")
-return success
-
+/**
+ * Load the saved state with automatic recovery: tries "<state>", then
+ * "<state>.bak", then falls back to a clean controlled start. Returns true
+ * only if a saved state was actually restored (false = clean start, still
+ * usable — the user never has to manually clear app data).
+ */
+fun loadEmulatorStateWithRecovery(context: Context): Boolean {
+    val statePath = statePathFor(context) ?: return false
+    val restored = TilemJniBridge.loadState(statePath)
+    Log.i(TAG, "loadEmulatorStateWithRecovery: restored=$restored")
+    return restored
 }
+
+/** Backwards-compatible alias. */
+fun loadEmulatorState(context: Context): Boolean = loadEmulatorStateWithRecovery(context)
 
 
     // =========================

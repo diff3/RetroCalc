@@ -1,17 +1,25 @@
 #ifndef restrict
 #define restrict __restrict__
 #endif
+#include <thread>          
 
+#include <pthread.h> 
+#include <unistd.h>  
 #include <jni.h>
 #include <android/log.h>
 #include "tilem_wrappers.h"
 #include "tilem_jni_state.h"
+//#include "link_receive.h"
+
+extern "C" {
+   // #include "link_receive.h"
+}
 
 #define LOG_TAG "RetroCalc tilem_jni_state.cpp"
+#define LOGD(...) __android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__)
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,  LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
-TilemCalc *globalCalc = NULL;
 
 extern "C" {
 
@@ -81,4 +89,4 @@ Java_com_retrocalc_app_MainActivity_loadState(JNIEnv* env, jobject /* thiz */, j
     return result ? JNI_TRUE : JNI_FALSE;
 }
 
-} // extern "C"
+} 

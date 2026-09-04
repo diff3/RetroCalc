@@ -12,32 +12,80 @@ object TilemJniBridge {
     external fun validateRom(romPath: String): Boolean
     external fun stopEmulator()
     external fun nativeSetCallback()
+    /** Forced transactional save: writes <path>.tmp, verifies it, rotates the
+     *  previous good file to <path>.bak, then atomically renames into place. */
     external fun saveState(path: String): Boolean
+    /** Save only if the emulator state changed since the last successful save.
+     *  Returns true when the on-disk state is up to date (incl. "nothing to do"). */
+    external fun autosaveIfDirty(path: String): Boolean
+    /** Load <path>, falling back to <path>.bak and then to a clean controlled
+     *  start. Returns true only if a saved state was actually restored. */
     external fun loadState(path: String): Boolean
-    external fun importProgramData(path: String): Boolean
-    external fun finalizeProgramImport(): Boolean
-    external fun isVatReady(): Boolean
-    external fun sendProgramToEmulator(name: String, data: ByteArray): Boolean
+    /** True if the emulator received input since the last successful save. */
+    external fun isStateDirty(): Boolean
     external fun isEmulatorRunning(): Boolean
+
+    /**
+     * Import a TI-83+/84+ .8xp program into the running emulator over the
+     * emulated link port. Pass the raw file bytes. Blocking - call off the UI
+     * thread. Returns: 0 ok, 1 emulator not started, 2 unreadable/empty,
+     * 3 invalid .8xp, 4 not a program, 5 link transfer failed, 6 calc rejected.
+     */
+    external fun sendProgram(data: ByteArray): Int
+
+    /**
+     * Ask the emulated calculator (DBUS directory request) for its programs.
+     * Each entry: "name\ttype\tsize\tarchived" (type 5 = program, 6 = protected;
+     * archived 0/1). Empty array on failure - check [linkLastError].
+     * Blocking - call off the UI thread.
+     */
+    external fun listPrograms(): Array<String>
+
+    /**
+     * Request program <name> from the calculator (DBUS silent request) and
+     * return a complete .8xp file as bytes. Empty array on failure - check
+     * [linkLastError]. Blocking - call off the UI thread.
+     */
+    external fun exportProgram(name: String, type: Int, archived: Boolean): ByteArray
+
+    /** Result code of the last listPrograms()/exportProgram(): 0 ok, 1 not
+     *  running, 5 link failed, 6 rejected/gone, 7 dir request failed, 8 build failed. */
+    external fun linkLastError(): Int
+
     external fun pressKey(keyCode: Int)
     external fun pressOnly(keyCode: Int)
     external fun releaseOnly(keyCode: Int)
     external fun keepCalculatorAwake()
-    external fun sendFileToEmulator(path: String): Boolean
-    
 
-
+    external fun getFlagRegion(): ByteArray?
+    external fun getFullRamRegion(): ByteArray?
+    external fun getRamBankArea(): ByteArray?
 
     fun sendModifiedKey(modifierKey: Int, keyCode: Int) {
-        pressOnly(modifierKey)
-        releaseOnly(modifierKey)
+      //  pressOnly(modifierKey)
+      //  releaseOnly(modifierKey)
         pressOnly(keyCode)
+        Thread.sleep(30)
         releaseOnly(keyCode)
+         android.util.Log.d("TilemJni", "PRESS $keyCode")   
     }
 
     fun sendKey(keyCode: Int) {
         pressOnly(keyCode)
-        Thread.sleep(20)
+        Thread.sleep(30)
         releaseOnly(keyCode)
+        android.util.Log.d("TilemJni", "PRESS $keyCode")   
+    }
+
+     fun pressOnlyKey(keyCode: Int) {
+        pressOnly(keyCode)
+       // Thread.sleep(30)
+        android.util.Log.d("TilemJni", "Press only $keyCode")   
+    }
+
+     fun releaseOnlyKey(keyCode: Int) {
+        releaseOnly(keyCode)
+        Thread.sleep(30)
+        android.util.Log.d("TilemJni", "Release only $keyCode")   
     }
 }

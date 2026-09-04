@@ -1,0 +1,51 @@
+package com.retrocalc.app.keys
+
+import com.retrocalc.app.R
+// import com.retrocalc.app.KeypadBinder.LabelInfo
+import com.retrocalc.app.keys.LabelInfo
+
+val secondLabels = mapOf(
+    R.id.btn0 to LabelInfo("Catalog"),
+    R.id.btn1 to LabelInfo("L1"),
+    R.id.btn2 to LabelInfo("L2"),
+    R.id.btn3 to LabelInfo("L3"),
+    R.id.btn4 to LabelInfo("L4"),
+    R.id.btn5 to LabelInfo("L5"),
+    R.id.btn6 to LabelInfo("L6"),
+    R.id.btn7 to LabelInfo("u"),
+    R.id.btn8 to LabelInfo("v"),
+    R.id.btn9 to LabelInfo("w"),
+    R.id.btnAdd to LabelInfo("MEM", 13f),
+    R.id.btnSub to LabelInfo("]", 13f),
+    R.id.btnMul to LabelInfo("[", 13f),
+    R.id.btnDiv to LabelInfo("e", 13f),
+    R.id.btnDot to LabelInfo("i", 16f),
+    R.id.btnChs to LabelInfo("ANS"),
+    R.id.btnEnter to LabelInfo("ENTRY"),
+    R.id.btnMode to LabelInfo("QUIT"),
+    R.id.btnApps to LabelInfo("LINK"),
+    R.id.btnStat to LabelInfo("LIST"),
+    R.id.btnMath to LabelInfo("TEST"),
+    R.id.btnPrgm to LabelInfo("DRAW"),
+    R.id.btnVars to LabelInfo("DISTR"),
+    R.id.btnDel to LabelInfo("INS"),
+    R.id.btnLn to LabelInfo("e^x"),
+    R.id.btnLog to LabelInfo("10^x"),
+    R.id.btnSin to LabelInfo("SIN⁻¹"),
+    R.id.btnCos to LabelInfo("COS⁻¹"),
+    R.id.btnTan to LabelInfo("TAN⁻¹"),
+    R.id.btnParLeft to LabelInfo("{"),
+    R.id.btnParRight to LabelInfo("}"),
+    R.id.btnComma to LabelInfo("EE", 13f),
+    R.id.btnPower to LabelInfo("π", 18f),
+    R.id.btnX1 to LabelInfo("MATRIX"),
+    R.id.btnX2 to LabelInfo("√", 18f),
+    R.id.btnYeq to LabelInfo("Stat Plot"),
+    R.id.btnWindow to LabelInfo("TBLSET"),
+    R.id.btnZoom to LabelInfo("FORMAT"),
+    R.id.btnTrace to LabelInfo("CALC"),
+    R.id.btnGraph to LabelInfo("TABLE"),
+    R.id.btnApps2 to LabelInfo("ANGLE"),
+    R.id.btnSto to LabelInfo("RCL"),
+    R.id.btnOn to LabelInfo("CONF")
+)
