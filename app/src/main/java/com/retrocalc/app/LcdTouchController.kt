@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Matrix
+import android.os.Build
 import android.util.Log
 import android.view.GestureDetector
 import android.view.MotionEvent
@@ -134,7 +135,12 @@ class LcdTouchController(
                 }
                 val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("RetroCalc", text))
-                Toast.makeText(activity, "Copied: $text", Toast.LENGTH_SHORT).show()
+                // Android 13+ (API 33) shows its own clipboard-copied confirmation
+                // automatically on setPrimaryClip() - showing ours too would be a
+                // second, redundant toast right after it. Only pre-33 needs one.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    Toast.makeText(activity, "Copied: $text", Toast.LENGTH_SHORT).show()
+                }
                 Log.i(tag, "copied line near y=$touchY: \"$text\"")
             }
         }
