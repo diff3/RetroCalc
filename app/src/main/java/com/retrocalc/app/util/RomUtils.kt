@@ -50,7 +50,7 @@ private fun showToast(context: Context, message: String) {
         's' -> "TI-83 Plus Silver Edition"
         '4' -> "TI-84 Plus"
         'z' -> "TI-84 Plus Silver Edition"
-        'n' -> "TI-Nspire (84+ emu)"
+        'n' -> "TI-84 Plus SE"   // TilEm internal model id 'n'/ti84pns unchanged - UI name only
         '5' -> "TI-85"
         '6' -> "TI-86"
         '7' -> "TI-73"

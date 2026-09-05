@@ -351,8 +351,9 @@ dialog.findViewById<TextView>(R.id.textAbout)?.apply {
         More info: <a href="https://www.ticalc.org/programming/emulators/romdump.html">ticalc.org</a><br/><br/>
 
         <b>Credits</b><br/>
-        Petri Tuori (graphics)<br/>
-        Grender (beta testing)<br/><br/>
+        Gits (Graphics)<br/>
+        Grender (Beta Testing)<br/>
+        Turbo (Beta Testing)<br/><br/>
 
         Project page: <a href="https://github.com/diff3/retrocalc">GitHub - RetroCalc</a><br/>
         Copyright © 2025 Magnus

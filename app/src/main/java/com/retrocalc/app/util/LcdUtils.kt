@@ -107,7 +107,7 @@ object LcdUtils {
     fun getLcdDimensions(model: String?): Pair<Int, Int> {
         val dims = when (model) {
             "TI-85", "TI-86" -> 128 to 64
-            "TI-81", "TI-82", "TI-83", "TI-83 Plus", "TI-84 Plus", "TI-Nspire (84+ emu)" -> 96 to 64
+            "TI-81", "TI-82", "TI-83", "TI-83 Plus", "TI-84 Plus", "TI-84 Plus SE" -> 96 to 64
             else -> 96 to 64
         }
         Log.d(TAG, "getLcdDimensions Model=$model => ${dims.first}x${dims.second}")

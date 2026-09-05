@@ -20,7 +20,7 @@
             android:id="@+id/titleSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="RetroCalc Settings v1.0"
+            android:text="RetroCalc Settings v1.2"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
@@ -126,7 +126,7 @@
             android:id="@+id/btnImportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📥 Import program (.8xp)"
+            android:text="📥 Import Program"
             android:layout_marginTop="8dp"/>
 
         <!-- Exportera program (.8xp) -->
@@ -134,7 +134,7 @@
             android:id="@+id/btnExportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📤 Export program (.8xp)"
+            android:text="📤 Export Program"
             android:layout_marginTop="8dp"/>
 
         <!-- Valid ROMs header -->
@@ -156,7 +156,7 @@
     android:layout_height="wrap_content"
     android:textColor="#FFFFFF"
     android:textSize="13sp"
-    android:text="• TI‑83 / TI‑83 Plus / TI‑83 Plus SE\n• TI‑84 Plus / TI‑84 Plus SE\n• TI‑Nspire (84+ emu)"
+    android:text="• TI‑83 / TI‑83 Plus / TI‑83 Plus SE\n• TI‑84 Plus / TI‑84 Plus SE"
     android:paddingBottom="8dp" />
         
 
