@@ -67,6 +67,33 @@ static std::atomic<bool> g_stateOnDiskGood{false};
 // from two threads at once.
 static std::atomic<bool> g_linkBusy{false};
 
+// --- Emulation speed (wall-clock pacing only) -----------------------------
+// run_emulator_loop() wakes up every FRAME_INTERVAL_MS of real (wall-clock)
+// time and steps a number of *simulated* microseconds through
+// tilem_z80_run_time() equal to BASE_US_PER_FRAME * g_speedMultiplier. This
+// multiplier scales only how much simulated time is requested per
+// wall-clock tick; it never touches the Z80 clock-rate register or any
+// model hardware semantics.
+//
+// 1.0 ("100%") is calibrated to the app's existing default pace, NOT literal
+// 1:1 real time - BASE_US_PER_FRAME below is 1.5x a true real-time frame
+// (see its own comment). Clamped to [0.2, 2.0] (20%-200%) - see
+// setEmulationSpeed().
+static std::atomic<float> g_speedMultiplier{1.0f};
+
+// Thread-safe; takes effect on run_emulator_loop()'s very next wall-clock
+// tick (usually within 20ms) - no restart, no separate rebase. Does not
+// affect link-transfer stepping (link_run_sim/link_step_slice), which never
+// goes through run_emulator_loop's speed-scaled path at all.
+extern "C" JNIEXPORT void JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_setEmulationSpeed(JNIEnv*, jclass, jfloat multiplier) {
+    float clamped = multiplier;
+    if (clamped < 0.2f) clamped = 0.2f;
+    if (clamped > 2.0f) clamped = 2.0f;
+    g_speedMultiplier.store(clamped);
+    LOGI("setEmulationSpeed: %.2f", clamped);
+}
+
 // --- Anti-APD (Automatic Power Down) --------------------------------------
 // The TI-OS ROM powers the calculator down after a few minutes of inactivity:
 // it blanks the LCD, clears the software power flag (port 3 bit 3 ->
@@ -514,9 +541,19 @@ void run_emulator_loop() {
 
     const int FRAME_INTERVAL_MS = 20;
     auto nextFrameTime = std::chrono::steady_clock::now();
-    const int cpu_cycles_per_frame = 50000;
+    // tilem_z80_run_time() takes *simulated* microseconds, so requesting
+    // exactly FRAME_INTERVAL_MS worth of simulated time per FRAME_INTERVAL_MS
+    // of real time would be genuine 1.0x real-time - but the app's original,
+    // long-shipped default pace (no speed control at all) ran at 1.5x that,
+    // and that pace is what users already know as "normal", so it is what
+    // "100%" is calibrated to here, not literal 1:1 real time.
+    // g_speedMultiplier scales this baseline; re-read every frame so a live
+    // speed change (setEmulationSpeed) takes effect on the very next tick -
+    // no restart, no separate rebase needed, since the wall-clock tick
+    // schedule below never depends on speed.
+    const int TRUE_REALTIME_US_PER_FRAME = FRAME_INTERVAL_MS * 1000;
+    const int BASE_US_PER_FRAME = (int) (TRUE_REALTIME_US_PER_FRAME * 1.5f);
     const int CHUNK_COUNT = 200;
-    const int CHUNK_CYCLES = cpu_cycles_per_frame / CHUNK_COUNT;
     int framesWithoutUserInput = 0;
 
     // Anti-APD state (see notes near g_lastUserKeyMs).
@@ -525,6 +562,14 @@ void run_emulator_loop() {
     bool wasPoweredOff   = false;
     bool userPoweredOff  = false;
     int  onPulseCooldown = 0;
+
+    // Diagnostic only - verifies the speed multiplier actually paces at the
+    // requested simulated/wall ratio (see setEmulationSpeed()). Windowed
+    // (since the last log line), not cumulative-since-launch, so a live
+    // speed change is reflected within ~1s instead of slowly dragging a
+    // long-running average toward the new target.
+    auto pacingWindowStart = std::chrono::steady_clock::now();
+    long long simUsSinceLastLog = 0;
 
     while (true) {
         {
@@ -540,9 +585,13 @@ void run_emulator_loop() {
             // our own stepping / key injection but keep the watchdog fed.
             if (!g_linkBusy.load()) {
 
+            float speed = g_speedMultiplier.load();
+            int usThisFrame = (int) (BASE_US_PER_FRAME * speed);
+            int chunkUs = usThisFrame / CHUNK_COUNT;
             for (int i = 0; i < CHUNK_COUNT; ++i) {
-                tilem_z80_run_time(calc, CHUNK_CYCLES, nullptr);
+                tilem_z80_run_time(calc, chunkUs, nullptr);
             }
+            simUsSinceLastLog += usThisFrame;
 
             framesWithoutUserInput++;
 
@@ -552,7 +601,13 @@ void run_emulator_loop() {
             unsigned short pc = calc->z80.r.pc.d;
 
             if (framesWithoutUserInput % 50 == 0) {
-                LOGD("Z80 status: PC=0x%04X HALT=%d IFF1=%d", pc, isHalted, interruptsEnabled);
+                auto now = std::chrono::steady_clock::now();
+                double wallSec = std::chrono::duration<double>(now - pacingWindowStart).count();
+                double simSec = simUsSinceLastLog / 1e6;
+                LOGD("Z80 status: PC=0x%04X HALT=%d IFF1=%d | pacing: sim=%.2fs wall=%.2fs ratio=%.2f (target=%.2f)",
+                     pc, isHalted, interruptsEnabled, simSec, wallSec, simSec / wallSec, speed);
+                pacingWindowStart = now;
+                simUsSinceLastLog = 0;
             }
 
             // --- Anti-APD ------------------------------------------------

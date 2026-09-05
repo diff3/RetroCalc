@@ -133,4 +133,18 @@ fun setCurrentPalette(context: Context, palette: LcdPalette) {
         .edit().putInt(KEY_PALETTE_INDEX, palette.ordinal).apply()
     Log.d(TAG, "setCurrentPalette index=${palette.ordinal}")
 }
+
+private const val KEY_EMULATION_SPEED_PERCENT = "emulation_speed_percent"
+
+/** 20..200, step 10. Defaults to 100 (the app's calibrated normal pace). */
+fun getEmulationSpeedPercent(context: Context): Int {
+    return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .getInt(KEY_EMULATION_SPEED_PERCENT, 100)
+}
+
+fun setEmulationSpeedPercent(context: Context, percent: Int) {
+    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .edit().putInt(KEY_EMULATION_SPEED_PERCENT, percent).apply()
+    Log.d(TAG, "setEmulationSpeedPercent = $percent")
+}
 } 

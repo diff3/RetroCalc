@@ -9,9 +9,25 @@ object TilemJniBridge {
     external fun isEmulatorStarted(): Boolean
     external fun getRomModelId(romPath: String): Char
     external fun startEmulator(romPath: String): Boolean
+    /** Same as startEmulator() but uses [modelId] directly instead of re-running
+     *  tilem_guess_rom_type() - for a ROM whose model the user already resolved
+     *  (accepted the detected model, or picked one manually). Pass the null char to
+     *  fall back to auto-detection, same as startEmulator(). */
+    external fun startEmulatorWithModel(romPath: String, modelId: Char): Boolean
     external fun validateRom(romPath: String): Boolean
+    /** Boot-only ON pulse used by startIfRomValid() right after start/state-load.
+     *  Unlike pressKey(), this does not count as "real user activity" for the
+     *  anti-APD manual-power-off heuristic - see the native doc comment. */
+    external fun wakeCalculator()
     external fun stopEmulator()
     external fun nativeSetCallback()
+    /** Wall-clock pacing multiplier for run_emulator_loop(), clamped to
+     *  [0.2, 2.0] (20%-200%). 1.0 ("100%") is calibrated to the app's
+     *  original default pace (1.5x literal real-time), not literal 1:1 -
+     *  see the native doc comment. Does not touch the Z80 clock-rate
+     *  register or any model hardware semantics, and never throttles link
+     *  transfer stepping. Thread-safe; takes effect on the next frame. */
+    external fun setEmulationSpeed(multiplier: Float)
     /** Forced transactional save: writes <path>.tmp, verifies it, rotates the
      *  previous good file to <path>.bak, then atomically renames into place. */
     external fun saveState(path: String): Boolean

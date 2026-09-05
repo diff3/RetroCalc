@@ -279,6 +279,10 @@ fun startIfRomValid() {
         TilemJniBridge.setProgramTransferAllowed(transferAllowed)
         Log.i(TAG, "startIfRomValid: programTransferAllowed=$transferAllowed")
 
+        val speedPercent = SettingsHelper.getEmulationSpeedPercent(this)
+        TilemJniBridge.setEmulationSpeed(speedPercent / 100f)
+        Log.i(TAG, "startIfRomValid: emulationSpeed=$speedPercent%")
+
      
         Thread.sleep(200)
 

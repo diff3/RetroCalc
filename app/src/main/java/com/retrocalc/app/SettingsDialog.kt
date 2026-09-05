@@ -65,6 +65,27 @@ class SettingsDialog : DialogFragment() {
             }
         }
 
+        // Emulation speed: 20%..200% in 10% steps (SeekBar progress 0..18 -> percent 20..200).
+        val speedLabel = dialog.findViewById<TextView>(R.id.labelEmulationSpeed)
+        dialog.findViewById<SeekBar>(R.id.seekEmulationSpeed)?.apply {
+            val currentPercent = SettingsHelper.getEmulationSpeedPercent(requireContext())
+            progress = (currentPercent - 20) / 10
+            speedLabel?.text = "Emulation speed: $currentPercent%"
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    val percent = 20 + progress * 10
+                    speedLabel?.text = "Emulation speed: $percent%"
+                    if (fromUser) {
+                        SettingsHelper.setEmulationSpeedPercent(requireContext(), percent)
+                        com.retrocalc.app.jni.TilemJniBridge.setEmulationSpeed(percent / 100f)
+                        Log.d(TAG, "emulationSpeed = $percent%")
+                    }
+                }
+                override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+            })
+        }
+
         // Delite save state
         // val prefs = requireContext().getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
         val romPath = prefs.getString("current_rom", null)

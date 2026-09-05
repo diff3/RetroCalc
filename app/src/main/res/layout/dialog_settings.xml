@@ -44,6 +44,23 @@
             android:text="Auto-save/load emulator state"
             android:checked="true"/>
 
+        <!-- Emulation speed -->
+        <TextView
+            android:id="@+id/labelEmulationSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Emulation speed: 100%"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingTop="12dp" />
+
+        <SeekBar
+            android:id="@+id/seekEmulationSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="18"
+            android:progress="8" />
+
         <!-- LCD‑palett
         <TextView
             android:id="@+id/headerLcdPalette"
