@@ -266,12 +266,18 @@ fun startIfRomValid() {
 
     Thread {
         Log.d(TAG, "startIfRomValid: Starting emulator")
-        val started = TilemJniBridge.startEmulator(romFile.absolutePath)
+        val modelId = RomUtils.getEffectiveModelId(this, romFile.absolutePath)
+        Log.i(TAG, "startIfRomValid: model='$modelId' (${RomUtils.modelName(modelId)})")
+        val started = TilemJniBridge.startEmulatorWithModel(romFile.absolutePath, modelId)
         if (!started) {
             Log.e(TAG, "startIfRomValid: Failed to start emulator")
             synchronized(emulatorLock) { isEmulatorRunning = false }
             return@Thread
         }
+
+        val transferAllowed = RomUtils.supportsProgramTransfer(romFile.absolutePath)
+        TilemJniBridge.setProgramTransferAllowed(transferAllowed)
+        Log.i(TAG, "startIfRomValid: programTransferAllowed=$transferAllowed")
 
      
         Thread.sleep(200)
@@ -348,11 +354,23 @@ internal val programPickerLauncher =
         importProgramFromUri(uri)
     }
 
+// TI-83+/84+ variable-file container extensions accepted for import. This is
+// only a light pre-filter for a nicer error message - the real validation is
+// the file's magic + variable-entry structure, checked natively in
+// parse_ti_program_file() regardless of what the name says.
+private val SUPPORTED_PROGRAM_EXTENSIONS = listOf(".8xp", ".83p", ".8xg", ".83g")
+
 private fun importProgramFromUri(uri: Uri) {
+    if (!RomUtils.supportsProgramTransfer(this)) {
+        Toast.makeText(this, RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
+        Log.w(TAG, "importProgram: blocked, active ROM does not support program transfer")
+        return
+    }
     val name = RomUtils.getFileNameFromUri(this, uri) ?: "program.8xp"
-    if (!name.lowercase().endsWith(".8xp")) {
-        Toast.makeText(this, "Please pick a .8xp file", Toast.LENGTH_LONG).show()
-        Log.w(TAG, "importProgram: not a .8xp: $name")
+    val lower = name.lowercase()
+    if (SUPPORTED_PROGRAM_EXTENSIONS.none { lower.endsWith(it) }) {
+        Toast.makeText(this, "Please pick a TI program file (.8xp, .83p, .8xg, .83g)", Toast.LENGTH_LONG).show()
+        Log.w(TAG, "importProgram: unsupported extension: $name")
         return
     }
 
@@ -381,10 +399,11 @@ private fun importProgramFromUri(uri: Uri) {
             0 -> "Sent \"$name\" — open PRGM on the calculator"
             1 -> "Emulator not running"
             2 -> "Could not read the file"
-            3 -> "Not a valid .8xp file"
-            4 -> "That file is not a TI program"
+            3 -> "Not a valid TI program file"
+            4 -> "That file contains no TI program variable"
             5 -> "Link transfer failed — is the calculator on the home screen?"
             6 -> "The calculator rejected the program"
+            9 -> RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE
             else -> "Import failed ($rc)"
         }
         Log.i(TAG, "importProgram: $name -> rc=$rc ($msg)")
@@ -404,11 +423,17 @@ private fun linkErrMsg(code: Int, fallback: String) = when (code) {
     6 -> "Calculator rejected the request (program gone?)"
     7 -> "Directory request failed"
     8 -> "Failed to build the .8xp file"
+    9 -> RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE
     else -> fallback
 }
 
 /** Settings → Export program: ask the calc for its program list, then let the user pick. */
 fun startProgramExport() {
+    if (!RomUtils.supportsProgramTransfer(this)) {
+        Toast.makeText(this, RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
+        Log.w(TAG, "startProgramExport: blocked, active ROM does not support program transfer")
+        return
+    }
     Toast.makeText(this, "Reading program list…", Toast.LENGTH_SHORT).show()
     Thread {
         val rows = try { TilemJniBridge.listPrograms() } catch (t: Throwable) {

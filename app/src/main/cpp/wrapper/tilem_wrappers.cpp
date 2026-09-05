@@ -892,10 +892,32 @@ enum {
     LINK_ERR_REJECTED  = 6,   // calc refused the request / program disappeared
     LINK_ERR_DIR       = 7,   // directory request failed
     LINK_ERR_BUILD     = 8,   // failed to construct a valid .8xp
+    LINK_ERR_UNSUPPORTED_ROM = 9,   // active ROM is not the verified transfer reference
 };
 
-// DBUS constants (from tilibs dbus_pkt.h). PC_TI84p == PC_TI83p == 0x23.
-static const byte DB_PC_TI84P = 0x23;
+// Mirrors RomUtils.supportsProgramTransfer() for the currently active ROM.
+// Kotlin is the single source of truth (content-hash based, see RomUtils.kt) -
+// this flag is only a native-side backstop against stale/direct JNI calls that
+// bypass the UI's own check, kept in sync from setProgramTransferAllowed()
+// whenever the active ROM starts or changes.
+static std::atomic<bool> g_programTransferAllowed{false};
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_setProgramTransferAllowed(JNIEnv*, jclass, jboolean allowed) {
+    g_programTransferAllowed.store(allowed == JNI_TRUE);
+    LOGI("setProgramTransferAllowed: %s", allowed == JNI_TRUE ? "true" : "false");
+}
+
+// DBUS constants (from tilibs dbus_pkt.h).
+//   PC_TI83  = 0x03  (plain TI-83 - older/simpler DBUS variant it shares with TI-82)
+//   PC_TI83p = PC_TI84p = 0x23  (TI-83 Plus, Plus SE, TI-84 Plus, Plus SE, and
+//                                 the Nspire-84+-mode core, which shares that OS family)
+// Verified against the local libticalcs2-1.1.7 reference (src/dbus_pkt.h) -
+// TI-83 is the only one of our five target models that differs.
+static byte dbus_pc_device_id() {
+    if (calc && calc->hw.model_id == TILEM_CALC_TI83) return 0x03;
+    return 0x23;
+}
 static const byte DB_CMD_VAR  = 0x06;
 static const byte DB_CMD_CTS  = 0x09;
 static const byte DB_CMD_XDP  = 0x15;
@@ -1058,41 +1080,72 @@ static int dbus_send_variable(const byte name8[8], byte type,
     return LINK_OK;
 }
 
-// Parse a TI-83+/84+ .8xp: extract the first (program) variable entry.
-static int parse_8xp(const byte* b, int n, byte name_out[8],
-                     byte* type_out, std::vector<byte>* data_out) {
-    if (n < 57 || memcmp(b, "**TI83F*", 8) != 0) return LINK_ERR_BADFILE;
+// One TI-83+/84+ variable entry extracted from a container file. Payload is
+// opaque - never inspected, tokenized, or modified here.
+struct TiVarEntry {
+    byte name[8];
+    byte type;
+    std::vector<byte> payload;
+};
+
+// Parse a TI-83+/84+ variable-file container and return every PRGM /
+// protected-PRGM entry it holds, in file order.
+//
+// Two container signatures share the identical envelope (comment, 2-byte
+// data-section length, checksum) and identical per-entry structure
+// (2-byte header length, entry size, type, 8-byte name, [version+flags],
+// entry size repeated, payload):
+//   "**TI83F*"  single-variable files (.8xp, .8xk, ...)
+//   "**TI83**"  TI-83-family files (.83p) AND grouped files (.83g/.8xg) -
+//               a "group" is simply more than one entry concatenated in
+//               the data section; nothing else distinguishes it from a
+//               single-variable file of the same signature.
+// So a single generic entry-walking loop handles .8xp, .83p and .83g/.8xg
+// uniformly - a "group" file is not a special case, just N>=1 entries.
+static int parse_ti_program_file(const byte* b, int n, std::vector<TiVarEntry>* out) {
+    if (n < 57) return LINK_ERR_BADFILE;
+    bool sig_single = memcmp(b, "**TI83F*", 8) == 0;
+    bool sig_group   = memcmp(b, "**TI83**", 8) == 0;
+    if (!sig_single && !sig_group) return LINK_ERR_BADFILE;
 
     int data_size = b[53] | (b[54] << 8);
     int end = 55 + data_size;
     if (data_size <= 0 || end > n - 2) return LINK_ERR_BADFILE;
 
     int p = 55;
-    if (p + 2 > end) return LINK_ERR_BADFILE;
-    int hdr_len = b[p] | (b[p + 1] << 8);
-    p += 2;
-    if (hdr_len != 0x0D && hdr_len != 0x0B) return LINK_ERR_BADFILE;
-    if (p + hdr_len + 2 > end) return LINK_ERR_BADFILE;
+    while (p < end) {
+        if (p + 2 > end) return LINK_ERR_BADFILE;
+        int hdr_len = b[p] | (b[p + 1] << 8);
+        int q = p + 2;
+        if (hdr_len != 0x0D && hdr_len != 0x0B) return LINK_ERR_BADFILE;
+        if (q + hdr_len + 2 > end) return LINK_ERR_BADFILE;
 
-    int entry_size = b[p] | (b[p + 1] << 8);
-    byte type = b[p + 2];
-    memcpy(name_out, b + p + 3, 8);
-    p += hdr_len;
+        int entry_size = b[q] | (b[q + 1] << 8);
+        byte type = b[q + 2];
+        const byte* name = b + q + 3;
+        q += hdr_len;
 
-    int entry_size2 = b[p] | (b[p + 1] << 8);
-    p += 2;
-    if (entry_size2 != entry_size) return LINK_ERR_BADFILE;
-    if (entry_size < 2 || p + entry_size > end) return LINK_ERR_BADFILE;
+        int entry_size2 = b[q] | (b[q + 1] << 8);
+        q += 2;
+        if (entry_size2 != entry_size) return LINK_ERR_BADFILE;
+        if (entry_size < 2 || q + entry_size > end) return LINK_ERR_BADFILE;
 
-    if (type != 0x05 && type != 0x06) return LINK_ERR_WRONGTYPE;   // not a program
-
-    *type_out = type;
-    data_out->assign(b + p, b + p + entry_size);
-    return LINK_OK;
+        if (type == 0x05 || type == 0x06) {   // program / protected program
+            TiVarEntry e;
+            memcpy(e.name, name, 8);
+            e.type = type;
+            e.payload.assign(b + q, b + q + entry_size);
+            out->push_back(std::move(e));
+        }
+        p = q + entry_size;
+    }
+    if (p != end) return LINK_ERR_BADFILE;
+    return out->empty() ? LINK_ERR_WRONGTYPE : LINK_OK;
 }
 
 extern "C" JNIEXPORT jint JNICALL
 Java_com_retrocalc_app_jni_TilemJniBridge_sendProgram(JNIEnv* env, jclass, jbyteArray bytesJ) {
+    if (!g_programTransferAllowed.load()) return LINK_ERR_UNSUPPORTED_ROM;
     if (!calc || !emulatorRunning) return LINK_ERR_NOT_READY;
     if (!bytesJ) return LINK_ERR_READ;
 
@@ -1334,6 +1387,7 @@ Java_com_retrocalc_app_jni_TilemJniBridge_listPrograms(JNIEnv* env, jclass) {
     jclass strCls = env->FindClass("java/lang/String");
     jobjectArray empty = env->NewObjectArray(0, strCls, nullptr);
 
+    if (!g_programTransferAllowed.load()) { g_lastLinkError.store(LINK_ERR_UNSUPPORTED_ROM); return empty; }
     if (!link_session_begin(25)) { g_lastLinkError.store(LINK_ERR_NOT_READY); return empty; }
     std::vector<ProgRow> rows;
     int rc = dbus_list_programs(rows);
@@ -1364,6 +1418,7 @@ Java_com_retrocalc_app_jni_TilemJniBridge_exportProgram(JNIEnv* env, jclass,
                                                         jstring nameJ, jint typeJ,
                                                         jboolean archivedJ) {
     jbyteArray empty = env->NewByteArray(0);
+    if (!g_programTransferAllowed.load()) { g_lastLinkError.store(LINK_ERR_UNSUPPORTED_ROM); return empty; }
     if (!nameJ) { g_lastLinkError.store(LINK_ERR_BUILD); return empty; }
 
     const char* c_name = env->GetStringUTFChars(nameJ, nullptr);

@@ -42,27 +42,116 @@ private fun showToast(context: Context, message: String) {
     // ROM Model Identification
     // =========================
 
+    fun modelName(modelId: Char): String = when (modelId) {
+        '1' -> "TI-81"
+        '2' -> "TI-82"
+        '3' -> "TI-83"
+        'p' -> "TI-83 Plus"
+        's' -> "TI-83 Plus Silver Edition"
+        '4' -> "TI-84 Plus"
+        'z' -> "TI-84 Plus Silver Edition"
+        'n' -> "TI-Nspire (84+ emu)"
+        '5' -> "TI-85"
+        '6' -> "TI-86"
+        '7' -> "TI-73"
+        'f' -> "TI-76.fr"
+        else -> "Unknown model"
+    }
+
+    /** The five officially supported target models a user can pick manually,
+     *  in display order. TI-84 Plus CE / color models are out of scope. */
+    val OFFICIAL_MODELS: List<Pair<Char, String>> = listOf(
+        '3' to modelName('3'),
+        'p' to modelName('p'),
+        's' to modelName('s'),
+        '4' to modelName('4'),
+        'z' to modelName('z'),
+    )
+
+    /** The model_id RetroCalc should actually run [romPath] as: a previously
+     *  stored user choice/confirmation for this exact ROM path if one exists
+     *  (see [setModelIdForRom]), otherwise a fresh tilem_guess_rom_type()
+     *  auto-detect. Detection is a heuristic and can be wrong (e.g. an early
+     *  TI-83 Plus ROM misdetected as TI-73) - once a user has confirmed or
+     *  corrected it for a given ROM, that choice must stick without asking
+     *  again or silently re-detecting. */
+    fun getEffectiveModelId(context: Context, romPath: String): Char {
+        val prefs = context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
+        val stored = prefs.getString("rom_model_$romPath", null)
+        if (!stored.isNullOrEmpty()) return stored[0]
+        return TilemJniBridge.getRomModelId(romPath)
+    }
+
+    fun setModelIdForRom(context: Context, romPath: String, modelId: Char) {
+        context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .putString("rom_model_$romPath", modelId.toString())
+            .apply()
+        Log.i(TAG, "setModelIdForRom: $romPath -> '$modelId' (${modelName(modelId)})")
+    }
+
     fun getCurrentRomModelName(context: Context): String? {
         val prefs = context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
         val romPath = prefs.getString("current_rom", null) ?: return null
-        val modelId = TilemJniBridge.getRomModelId(romPath)
-        // Log.d(TAG, "getCurrentRomModelName ROM=$romPath, modelId=$modelId")
+        return modelName(getEffectiveModelId(context, romPath))
+    }
 
-        return when (modelId) {
-            '1' -> "TI-81"
-            '2' -> "TI-82"
-            '3' -> "TI-83"
-            'p' -> "TI-83 Plus"
-            's' -> "TI-83 Plus SE"
-            '4' -> "TI-84 Plus"
-            'z' -> "TI-84 Plus SE"
-            'n' -> "TI-Nspire (84+ emu)"
-            '5' -> "TI-85"
-            '6' -> "TI-86"
-            '7' -> "TI-73"
-            'f' -> "TI-76.fr"
-            else -> prefs.getString("rom_model_$romPath", null)
+    // =========================
+    // Program Transfer Policy
+    // =========================
+    //
+    // BASIC/ASM program import/export is only verified against one specific
+    // ROM image. Other ROMs can share the same model_id (e.g. another TI-84
+    // Plus dump is still model_id='4'/'z'), so model_id is NOT a safe way to
+    // gate this - identity must be the ROM file's own content.
+
+    /** SHA-256 of the verified TI-84 Plus SE OS 2.55MP ROM image that program
+     *  import/export (BASIC + ASM) has actually been tested against. */
+    private const val REFERENCE_ROM_SHA256 =
+        "748c89336118e10c221fb5149b9a53ab2a7a828c504f6829f94926f353d1e491"
+
+    /** Filename fallback, used only if the ROM file can't be hashed (e.g. a
+     *  transient I/O error) - not a security boundary, just keeps the UI from
+     *  breaking open in that edge case. */
+    private const val REFERENCE_ROM_FILENAME = "TI84Psev2_55mp.rom"
+
+    const val PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE =
+        "Program transfer is only supported for TI-84 Plus OS 2.55MP"
+
+    private val transferPolicyCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    /** Single source of truth for "is program import/export available for this
+     *  ROM?". All UI (SettingsDialog) and native entry points (via
+     *  [com.retrocalc.app.jni.TilemJniBridge.setProgramTransferAllowed], kept in
+     *  sync whenever the active ROM changes) must go through this - never
+     *  re-derive the check elsewhere. */
+    fun supportsProgramTransfer(romPath: String?): Boolean {
+        if (romPath.isNullOrEmpty()) return false
+        transferPolicyCache[romPath]?.let { return it }
+
+        val result = try {
+            val digest = java.security.MessageDigest.getInstance("SHA-256")
+            File(romPath).inputStream().use { input ->
+                val buf = ByteArray(8192)
+                var n: Int
+                while (input.read(buf).also { n = it } > 0) digest.update(buf, 0, n)
+            }
+            val hex = digest.digest().joinToString("") { "%02x".format(it) }
+            hex == REFERENCE_ROM_SHA256
+        } catch (e: Exception) {
+            Log.w(TAG, "supportsProgramTransfer: hash failed for $romPath, falling back to filename: ${e.message}")
+            File(romPath).name == REFERENCE_ROM_FILENAME
         }
+        Log.i(TAG, "supportsProgramTransfer: ${File(romPath).name} -> $result")
+        transferPolicyCache[romPath] = result
+        return result
+    }
+
+    /** Convenience overload: checks the currently active ROM. */
+    fun supportsProgramTransfer(context: Context): Boolean {
+        val romPath = context.getSharedPreferences("tilem_prefs", Context.MODE_PRIVATE)
+            .getString("current_rom", null)
+        return supportsProgramTransfer(romPath)
     }
 
     // =========================

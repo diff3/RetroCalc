@@ -130,16 +130,35 @@ class SettingsDialog : DialogFragment() {
             dismiss()
         }
 
-        dialog.findViewById<Button>(R.id.btnImportProgram)?.setOnClickListener {
-            Log.d(TAG, "ImportProgram clicked")
-            (requireActivity() as? MainActivity)?.programPickerLauncher?.launch(arrayOf("*/*"))
-            dismiss()
+        val transferAllowed = com.retrocalc.app.util.RomUtils.supportsProgramTransfer(requireContext())
+        Log.d(TAG, "onCreateDialog: programTransferAllowed=$transferAllowed")
+
+        dialog.findViewById<Button>(R.id.btnImportProgram)?.apply {
+            isEnabled = transferAllowed
+            alpha = if (transferAllowed) 1f else 0.4f
+            setOnClickListener {
+                if (!transferAllowed) {
+                    Toast.makeText(requireContext(), com.retrocalc.app.util.RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
+                    return@setOnClickListener
+                }
+                Log.d(TAG, "ImportProgram clicked")
+                (requireActivity() as? MainActivity)?.programPickerLauncher?.launch(arrayOf("*/*"))
+                dismiss()
+            }
         }
 
-        dialog.findViewById<Button>(R.id.btnExportProgram)?.setOnClickListener {
-            Log.d(TAG, "ExportProgram clicked")
-            (requireActivity() as? MainActivity)?.startProgramExport()
-            dismiss()
+        dialog.findViewById<Button>(R.id.btnExportProgram)?.apply {
+            isEnabled = transferAllowed
+            alpha = if (transferAllowed) 1f else 0.4f
+            setOnClickListener {
+                if (!transferAllowed) {
+                    Toast.makeText(requireContext(), com.retrocalc.app.util.RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
+                    return@setOnClickListener
+                }
+                Log.d(TAG, "ExportProgram clicked")
+                (requireActivity() as? MainActivity)?.startProgramExport()
+                dismiss()
+            }
         }
 
         renderRomList(dialog)

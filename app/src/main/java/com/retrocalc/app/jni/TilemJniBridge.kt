@@ -33,6 +33,11 @@ object TilemJniBridge {
      */
     external fun sendProgram(data: ByteArray): Int
 
+    /** Mirrors RomUtils.supportsProgramTransfer() into native as a backstop
+     *  against stale/direct calls to sendProgram/listPrograms/exportProgram
+     *  that bypass the UI. Call whenever the active ROM starts or changes. */
+    external fun setProgramTransferAllowed(allowed: Boolean)
+
     /**
      * Ask the emulated calculator (DBUS directory request) for its programs.
      * Each entry: "name\ttype\tsize\tarchived" (type 5 = program, 6 = protected;
