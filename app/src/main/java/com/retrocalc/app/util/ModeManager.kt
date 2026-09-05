@@ -373,10 +373,13 @@ fun handleNormalKeyPress(keyCode: Int, onUiUpdate: (() -> Unit)? = null) {
     // it. The visual keyboard state is derived only from currentMode below.
     TilemJniBridge.pressKey(keyCode)
 
-    currentMode = when (currentMode) {
+    currentMode = when (val mode = currentMode) {
         is CalculatorMode.Second,
-        is CalculatorMode.Alpha,
-        is CalculatorMode.TempSecond -> CalculatorMode.Normal
+        is CalculatorMode.Alpha -> CalculatorMode.Normal
+        // ALPHA_LOCK + 2nd is a one-shot: this key consumes the temporary 2nd
+        // (TI-OS itself applies the 2nd-shifted meaning to it, same as real
+        // hardware), then the keyboard must return to ALPHA_LOCK - not Normal.
+        is CalculatorMode.TempSecond -> mode.returnTo
         else -> currentMode
     }
 
