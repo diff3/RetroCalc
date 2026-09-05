@@ -96,15 +96,6 @@ object TilemJniBridge {
      *  line"'s only data source. Empty array if the emulator has no frame yet. */
     external fun getLcdFrame(): ByteArray
 
-    fun sendModifiedKey(modifierKey: Int, keyCode: Int) {
-      //  pressOnly(modifierKey)
-      //  releaseOnly(modifierKey)
-        pressOnly(keyCode)
-        Thread.sleep(30)
-        releaseOnly(keyCode)
-         android.util.Log.d("TilemJni", "PRESS $keyCode")   
-    }
-
     fun sendKey(keyCode: Int) {
         pressOnly(keyCode)
         Thread.sleep(30)

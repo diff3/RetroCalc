@@ -198,11 +198,10 @@ fun dumpFlagByte_old(address: Int, ram: ByteArray) {
     }
 }
 
-fun repeatFlagDump(address: Int = 0x8445, delayMs: Long = 5, iterations: Int = 5) {
+fun repeatFlagDump(delayMs: Long = 5, iterations: Int = 5) {
     repeat(iterations) { i ->
         val ram = TilemJniBridge.getRamBankArea() ?: return
         Log.d("FlagPoll", "Iteration ${i + 1}/$iterations:")
-        // dumpFlagByte(address, ram)
         val mode = Flag12Interpreter.interpret(ram)
         Log.d("FlagTracker", "-> Interpreted: $mode")
         Thread.sleep(delayMs)
@@ -416,30 +415,6 @@ fun handleKeyPress_old(keyCode: Int) {
     //val ram = TilemJniBridge.getRamBankArea()
    // dumpFlagByte(0x8445, ram)
 } */
-
-fun handleButtonPress(keyCode: Int, onUiUpdate: (() -> Unit)? = null) {
-    Log.d(TAG, "handleButtonPress: mode=$currentMode, keyCode=$keyCode")
-    TilemJniBridge.sendKey(keyCode)
-    capture2ndRamSnapshot() 
-     // syncWithEmulatorFlags()
-
-    // Återställ TempSecond till föregående läge
-   /*  currentMode = when (val mode = currentMode) {
-        is CalculatorMode.Second, is CalculatorMode.Alpha -> CalculatorMode.Normal
-        is CalculatorMode.TempSecond -> mode.returnTo  // 👈 här!
-        else -> currentMode
-    } */
-
-      currentMode = when (val mode = currentMode) {
-        is CalculatorMode.Second,
-        is CalculatorMode.Alpha,
-        is CalculatorMode.TempSecond -> CalculatorMode.Alpha
-        else -> currentMode
-    }
-
-    onUiUpdate?.invoke()
-      KeypadBinder.forceUiRefresh()
-}
 
 
 

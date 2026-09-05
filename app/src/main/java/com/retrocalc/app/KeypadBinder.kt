@@ -3,8 +3,11 @@ package com.retrocalc.app
 import android.app.Activity
 import android.content.Context
 import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.os.VibratorManager
 import android.util.Log
 import android.util.TypedValue
 import android.view.MotionEvent
@@ -48,7 +51,13 @@ object KeypadBinder {
 
     fun setup(activity: Activity, pressKey: (Int) -> Unit) {
         latestActivity = activity
-        val vibrator = activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = activity.getSystemService(VibratorManager::class.java)
+            vibratorManager.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
 
         resetDefaultButtonTexts(activity)
         applyUi(activity)

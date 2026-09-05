@@ -315,7 +315,7 @@ override fun onDismiss(dialog: DialogInterface) {
                 if (pendingSelectedRomPath == file.absolutePath) pendingSelectedRomPath = null
                 if (wasCurrent) prefs.edit().remove("current_rom").apply()
 
-                (dialog as? Dialog)?.let { renderRomList(it) }
+                dialog?.let { renderRomList(it) }
                 Log.d(TAG, "confirmAndDeleteRom: deleted = ${file.name}")
                 Toast.makeText(requireContext(), "ROM deleted", Toast.LENGTH_SHORT).show()
             }

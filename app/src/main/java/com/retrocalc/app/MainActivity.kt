@@ -142,7 +142,6 @@ override fun onStart() {
         Log.w(TAG, "onStart No ROM path in prefs")
         runOnUiThread {
            LcdUtils.drawTextOnLcd(
-            context = this,
             lcdView = lcdView,
             text = "No ROM found\npress 2nd+on\nfor settings",
             textSize = 8f,

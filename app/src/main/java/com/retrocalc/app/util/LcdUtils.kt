@@ -119,7 +119,6 @@ object LcdUtils {
     // =========================
 
 fun drawTextOnLcd(
-    context: Context,
     lcdView: ImageView,
     text: String,
     textSize: Float,
