@@ -43,8 +43,8 @@ class LcdTouchController(
         override fun onDown(e: MotionEvent): Boolean = true
 
         override fun onLongPress(e: MotionEvent) {
-            val (_, row) = viewToCell(e.x, e.y) ?: return
-            copyRow(row)
+            val (_, py) = viewToLcdPoint(e.x, e.y) ?: return
+            copyLineNear(py.toInt().coerceIn(0, lcdH.toInt() - 1))
         }
 
         override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
@@ -63,8 +63,8 @@ class LcdTouchController(
         worker.shutdownNow()
     }
 
-    /** View (px) -> TI text cell (col 0..15, row 0..7). null if outside the LCD image. */
-    private fun viewToCell(x: Float, y: Float): Pair<Int, Int>? {
+    /** View (px) -> LCD pixel coords (0..95, 0..63). null if outside the LCD image. */
+    private fun viewToLcdPoint(x: Float, y: Float): Pair<Float, Float>? {
         val drawable = lcdView.drawable ?: return null
         val iw = drawable.intrinsicWidth.toFloat()
         val ih = drawable.intrinsicHeight.toFloat()
@@ -83,18 +83,27 @@ class LcdTouchController(
         if (ih != lcdH) py = py * lcdH / ih
 
         if (px < 0f || py < 0f || px >= lcdW || py >= lcdH) return null
+        return px to py
+    }
 
+    /** View (px) -> TI text cell (col 0..15, row 0..7). null if outside the LCD image.
+     *  Used only for cursor placement (short tap) - "copy visible line" uses the raw
+     *  pixel Y and finds the actual ink band instead, see [copyLineNear]. */
+    private fun viewToCell(x: Float, y: Float): Pair<Int, Int>? {
+        val (px, py) = viewToLcdPoint(x, y) ?: return null
         val col = (px / cellW).toInt().coerceIn(0, 15)
         val row = (py / cellH).toInt().coerceIn(0, 7)
         return col to row
     }
 
     // "Copy visible line": source of truth is the same LCD framebuffer the
-    // renderer draws on screen, decoded cell-by-cell with a deterministic
-    // bitmap glyph table (LcdGlyphs). Never reads TI-OS RAM (no textShadow,
-    // history, VAT or program buffers) and never steps the emulator - it
-    // reads whatever the last complete rendered frame was.
-    private fun copyRow(row: Int) {
+    // renderer draws on screen. The touch Y is mapped to the actual ink band
+    // nearest it (LcdGlyphs.decodeLineNear) rather than a fixed row*8 slot -
+    // see that function's doc for why a fixed grid was unreliable. Never
+    // reads TI-OS RAM (no textShadow, history, VAT or program buffers) and
+    // never steps the emulator - it reads whatever the last complete
+    // rendered frame was, taken fresh on every long-press.
+    private fun copyLineNear(touchY: Int) {
         worker.execute {
             val frame = try {
                 TilemJniBridge.getLcdFrame()
@@ -105,10 +114,16 @@ class LcdTouchController(
             val frameW = lcdW.toInt()
             val frameH = lcdH.toInt()
             val text = if (frame.size == frameW * frameH) {
-                Log.d(tag, "COPY source=LCD_FRAMEBUFFER row=$row frameSize=${frame.size}")
-                LcdGlyphs.decodeRow(frame, frameW, frameH, row)
+                Log.d(tag, "COPY source=LCD_FRAMEBUFFER touchY=$touchY frameSize=${frame.size}")
+                val result = LcdGlyphs.decodeLineNear(frame, frameW, frameH, touchY)
+                if (result == null) {
+                    Log.d(tag, "copyLineNear: no ink anywhere in frame")
+                    ""
+                } else {
+                    result.first
+                }
             } else {
-                Log.w(tag, "COPY source=LCD_FRAMEBUFFER row=$row -> no/bad frame (size=${frame.size}, expected=${frameW * frameH})")
+                Log.w(tag, "COPY source=LCD_FRAMEBUFFER touchY=$touchY -> no/bad frame (size=${frame.size}, expected=${frameW * frameH})")
                 ""
             }.trim()   // ONLY leading/trailing whitespace; internal spaces kept
 
@@ -120,7 +135,7 @@ class LcdTouchController(
                 val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("RetroCalc", text))
                 Toast.makeText(activity, "Copied: $text", Toast.LENGTH_SHORT).show()
-                Log.i(tag, "copied row $row: \"$text\"")
+                Log.i(tag, "copied line near y=$touchY: \"$text\"")
             }
         }
     }

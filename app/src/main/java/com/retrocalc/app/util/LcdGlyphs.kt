@@ -58,10 +58,55 @@ object LcdGlyphs {
         return sb.toString() to score
     }
 
+    /** One contiguous vertical run of "ink" (any lit pixel in that scanline),
+     *  i.e. one visible text line's true pixel extent. [yEnd] is exclusive. */
+    data class InkBand(val yStart: Int, val yEnd: Int)
+
     /**
-     * Decodes one 16-column text row of the LCD framebuffer to a raw string
-     * (blanks kept as spaces, NOT trimmed - the caller trims leading/trailing
-     * only).
+     * Finds every horizontal ink band in the frame: a maximal run of
+     * consecutive scanlines that each have at least one lit pixel anywhere
+     * in [0, frameW). This is how we discover where TI-OS actually put each
+     * text line, instead of assuming a fixed row*8 (or any other formula)
+     * grid - see decodeLineNear() for why that assumption doesn't hold.
+     */
+    fun findInkBands(frame: ByteArray, frameW: Int, frameH: Int): List<InkBand> {
+        val hasInk = BooleanArray(frameH)
+        for (y in 0 until frameH) {
+            val rowOffset = y * frameW
+            for (x in 0 until frameW) {
+                if ((frame[rowOffset + x].toInt() and 0xFF) != 0) {
+                    hasInk[y] = true
+                    break
+                }
+            }
+        }
+        val bands = mutableListOf<InkBand>()
+        var y = 0
+        while (y < frameH) {
+            if (hasInk[y]) {
+                val start = y
+                while (y < frameH && hasInk[y]) y++
+                bands.add(InkBand(start, y))
+            } else {
+                y++
+            }
+        }
+        return bands
+    }
+
+    private fun nearestBand(bands: List<InkBand>, touchY: Int): InkBand? {
+        if (bands.isEmpty()) return null
+        bands.firstOrNull { touchY >= it.yStart && touchY < it.yEnd }?.let { return it }
+        return bands.minByOrNull { band ->
+            if (touchY < band.yStart) band.yStart - touchY else touchY - (band.yEnd - 1)
+        }
+    }
+
+    /**
+     * Decodes the visible text line nearest a long-press at LCD pixel row
+     * [touchY] (0..63), returning the raw decoded string (blanks kept as
+     * spaces, NOT trimmed - the caller trims leading/trailing only) and the
+     * ink band it used (for logging), or null if the frame has no ink at all.
      *
      * Two alignment quirks, both confirmed empirically against the real
      * emulator output (not guessed):
@@ -70,28 +115,30 @@ object LcdGlyphs {
      *    numeric result is pixel-positioned to end flush at the right margin
      *    and is generally NOT a multiple of 6px from x=0 (e.g. "579" sits at
      *    x0=77,83,89). So this tries all 6 horizontal phases.
-     *  - Vertical: text rows are NOT spaced a plain 8px apart on screen -
-     *    each successive row sits ~1 extra pixel lower than row*8, i.e.
-     *    row N's true top is close to N*8+N (confirmed for rows 0,1,2,4: a
-     *    stack of "2+2"/4/"3+3"/6/"4+4"/8 measured at y-offsets 0,1,2,4 from
-     *    the plain row*8 grid). A wide blind vertical search is dangerous
-     *    here - it can "steal" a neighboring row's taller content (e.g. a
-     *    2-3 char expression) over the target row's own short answer,
-     *    because the neighbor scores higher. So this only searches a small
-     *    +/-1px window around the row*8+row estimate, never far enough to
-     *    reach another row's true content.
+     *  - Vertical: text rows are NOT spaced a plain 8px apart on screen, and
+     *    the offset from a naive row*8 grid grows with each additional line
+     *    on screen (confirmed empirically) - a fixed formula is fragile and
+     *    was the root cause of some rows decoding correctly and others not,
+     *    plus instability after adding a new calculation. Instead this finds
+     *    the actual ink band nearest the touch point directly from the frame
+     *    (see findInkBands) - a real text glyph is typically 7 of the 8 cell
+     *    rows tall (one blank row, at the top for a right-flush answer, at
+     *    the bottom otherwise), so the true 8px cell top is either the
+     *    band's own top or one pixel above it. Both are tried; never wider,
+     *    so this can't "steal" a neighboring band's content.
      *
      * Still exact bitmap matching throughout - this only solves for the
      * grid's pixel origin, never approximates or collapses a glyph.
      */
-    fun decodeRow(frame: ByteArray, frameW: Int, frameH: Int, textRow: Int, cols: Int = 16): String {
+    fun decodeLineNear(frame: ByteArray, frameW: Int, frameH: Int, touchY: Int, cols: Int = 16): Pair<String, InkBand>? {
+        val bands = findInkBands(frame, frameW, frameH)
+        val band = nearestBand(bands, touchY) ?: return null
+
         var bestText = ""
         var bestScore = -1
         var bestPhase = 0
-        val estimatedY0 = textRow * CELL_H + textRow
-        var bestY0 = estimatedY0.coerceIn(0, (frameH - CELL_H).coerceAtLeast(0))
-        for (yOffset in -1..1) {
-            val y0 = estimatedY0 + yOffset
+        var bestY0 = band.yStart
+        for (y0 in (band.yStart - 1)..band.yStart) {
             if (y0 < 0 || y0 + CELL_H > frameH) continue
             for (phase in 0 until CELL_W) {
                 val (text, score) = decodeAt(frame, frameW, phase, y0, cols, log = false)
@@ -109,8 +156,8 @@ object LcdGlyphs {
         if (bestText.contains('?')) {
             decodeAt(frame, frameW, bestPhase, bestY0, cols, log = true)
         }
-        Log.d(TAG, "decodeRow: textRow=$textRow -> phase=$bestPhase y0=$bestY0 score=$bestScore text=\"$bestText\"")
-        return bestText
+        Log.d(TAG, "decodeLineNear: touchY=$touchY band=[${band.yStart},${band.yEnd}) -> phase=$bestPhase y0=$bestY0 score=$bestScore text=\"$bestText\"")
+        return bestText to band
     }
 
     // Captured from the real emulator's own rendered LCD frame (TI-84 Plus SE
