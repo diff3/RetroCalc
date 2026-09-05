@@ -66,6 +66,20 @@ object TilemJniBridge {
     external fun getFullRamRegion(): ByteArray?
     external fun getRamBankArea(): ByteArray?
 
+    // --- LCD touch helpers (TI-84 Plus OS 2.55MP) ---
+    /** [state, curRow, curCol, winLeft]. state 1 = home screen with an editable expression.
+     *  Cursor-move only - "copy visible line" does not use this. */
+    external fun readHomeCursor(): IntArray
+    /** Move the TI-OS cursor toward (row,col) by sending LEFT/RIGHT and re-reading
+     *  curCol after each. Blocking - worker thread only. Returns presses sent, -1 on failure. */
+    external fun moveHomeCursor(row: Int, col: Int): Int
+
+    /** Snapshot of the LCD exactly as rendered: one byte per pixel (0x00/0xFF),
+     *  row-major, width*height (see [com.retrocalc.app.util.LcdUtils.getLcdDimensions]).
+     *  Never reads TI-OS RAM and never steps the emulator - this is "copy visible
+     *  line"'s only data source. Empty array if the emulator has no frame yet. */
+    external fun getLcdFrame(): ByteArray
+
     fun sendModifiedKey(modifierKey: Int, keyCode: Int) {
       //  pressOnly(modifierKey)
       //  releaseOnly(modifierKey)

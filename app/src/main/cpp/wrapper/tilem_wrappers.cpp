@@ -400,21 +400,29 @@ void convert_lcd_to_bw_pixels(TilemLCDBuffer* lcd, std::vector<uint8_t>& out) {
         }
     }
 }
+// Snapshot the LCD exactly as the on-screen renderer sees it: same
+// tilem_lcd_get_frame1() call, same convert_lcd_to_bw_pixels() packing (one
+// byte per pixel, row-major, 0x00/0xFF). Does not step the Z80 - just reads
+// the controller's current display memory. Caller must hold emulatorMutex.
+static bool capture_lcd_frame_locked(TilemCalc* c, std::vector<uint8_t>& out) {
+    if (!c || !c->lcdmem) return false;
+    TilemLCDBuffer* lcd = tilem_lcd_buffer_new();
+    if (!lcd) return false;
+    tilem_lcd_get_frame1(c, lcd);
+    if (!lcd->data) {
+        tilem_lcd_buffer_free(lcd);
+        return false;
+    }
+    convert_lcd_to_bw_pixels(lcd, out);
+    tilem_lcd_buffer_free(lcd);
+    return true;
+}
+
 void send_lcd_frame(TilemCalc* calc, JNIEnv* env) {
     if (!calc || !calc->lcdmem || !env || !g_lcdUtilsClass) return;
 
-    TilemLCDBuffer* lcd = tilem_lcd_buffer_new();
-    if (!lcd) return;
-
-    tilem_lcd_get_frame1(calc, lcd);
-    if (!lcd->data) {
-        tilem_lcd_buffer_free(lcd);
-        return;
-    }
-
     std::vector<uint8_t> pixelData;
-    convert_lcd_to_bw_pixels(lcd, pixelData);
-    tilem_lcd_buffer_free(lcd);
+    if (!capture_lcd_frame_locked(calc, pixelData)) return;
 
     jsize size = static_cast<jsize>(pixelData.size());
     jbyteArray frameArray = env->NewByteArray(size);
@@ -1453,6 +1461,153 @@ Java_com_retrocalc_app_jni_TilemJniBridge_exportProgram(JNIEnv* env, jclass,
     LOGI("exportProgram: '%.8s' type=0x%02X progSize=%zu fileSize=%zu",
          (const char*)name8, type, prog.size(), file.size());
     return out;
+}
+
+// ===========================================================================
+// LCD touch helpers - cursor movement only (TI-84 Plus OS 2.55MP, verified
+// RAM addresses). "Copy visible line" does NOT use any of this - see
+// getLcdFrame() above, which reads the LCD framebuffer instead.
+//
+//   cxCurApp  0x859A   0x40 == home screen
+//   curRow    0x844B   cursor screen row  0..7
+//   curCol    0x844C   cursor screen col  0..15
+//   editTop/editCursor/editTail/editBtm 0x96F4/F6/F8/FA  edit gap-buffer pointers
+//   winLeft   0x97A8   horizontal scroll offset of the entry
+//
+// All RAM read via calc->hw.z80_rdmem (bank-safe); nothing here writes RAM.
+// ===========================================================================
+
+// Read helpers - MUST be called with emulatorMutex held.
+static byte rd8(dword addr) {
+    return (calc && calc->hw.z80_rdmem) ? calc->hw.z80_rdmem(calc, addr) : 0;
+}
+static int rd16le(dword addr) {
+    return rd8(addr) | (rd8(addr + 1) << 8);
+}
+
+// Is the built-in home screen active with a sane edit buffer? (lock held)
+static bool home_editing_ok_locked() {
+    if (rd8(0x859A) != 0x40) return false;                 // cxCurApp != home
+    int top = rd16le(0x96F4), cur = rd16le(0x96F6);
+    int tail = rd16le(0x96F8), btm = rd16le(0x96FA);
+    if (top < 0x8000 || btm > 0xFFFF) return false;
+    if (!(top <= cur && cur <= tail && tail <= btm)) return false;
+    return true;
+}
+
+// [state, curRow, curCol, winLeft]  (state: 1 = home + editing, 0 = not usable)
+extern "C" JNIEXPORT jintArray JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_readHomeCursor(JNIEnv* env, jclass) {
+    jint v[4] = {0, 0, 0, 0};
+    if (calc && emulatorRunning) {
+        std::lock_guard<std::mutex> lk(emulatorMutex);
+        if (home_editing_ok_locked()) {
+            v[0] = 1;
+            v[1] = rd8(0x844B);
+            v[2] = rd8(0x844C);
+            v[3] = rd8(0x97A8);
+        }
+    }
+    jintArray arr = env->NewIntArray(4);
+    env->SetIntArrayRegion(arr, 0, 4, v);
+    return arr;
+}
+
+// Snapshot of the LCD for "copy visible line": the exact same pixel data the
+// on-screen renderer draws (see capture_lcd_frame_locked() / send_lcd_frame()
+// above) - one byte per pixel, row-major, 96x64, 0x00/0xFF. Never touches
+// TI-OS RAM (no textShadow/history/VAT/program-buffer addresses) and never
+// steps the Z80 - it just reads the LCD controller's current display memory
+// under emulatorMutex, same as the renderer does. Empty array if the
+// emulator isn't running or the LCD hasn't produced a frame yet.
+extern "C" JNIEXPORT jbyteArray JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_getLcdFrame(JNIEnv* env, jclass) {
+    if (!calc || !emulatorRunning) return env->NewByteArray(0);
+
+    std::vector<uint8_t> pixelData;
+    {
+        std::lock_guard<std::mutex> lk(emulatorMutex);
+        if (!capture_lcd_frame_locked(calc, pixelData)) return env->NewByteArray(0);
+    }
+
+    jsize size = static_cast<jsize>(pixelData.size());
+    jbyteArray arr = env->NewByteArray(size);
+    env->SetByteArrayRegion(arr, 0, size, reinterpret_cast<jbyte*>(pixelData.data()));
+    return arr;
+}
+
+// Step the CPU ~us_total microseconds of sim time in slices (no Thread.sleep).
+static void link_run_sim(int us_total) {
+    int done = 0;
+    while (done < us_total) {
+        if (link_deadline_passed()) return;
+        if (link_step_slice() & TILEM_STOP_LINK_ERROR) return;
+        done += LINK_SLICE_US;
+        std::this_thread::yield();
+    }
+}
+
+// Feedback-loop cursor move: press LEFT/RIGHT and re-read curCol after each,
+// letting TI-OS move its own cursor. Returns the number of presses sent, -1 on
+// failure. Runs on a Kotlin worker thread (exclusive via g_linkBusy).
+extern "C" JNIEXPORT jint JNICALL
+Java_com_retrocalc_app_jni_TilemJniBridge_moveHomeCursor(JNIEnv*, jclass, jint targetRow, jint targetCol) {
+    if (!link_exclusive_begin(8)) return -1;
+
+    int moves = 0, stalled = 0;
+    const int MAX_ITERS = 40;
+    int result = -1;
+
+    // Confirm we are still on the home editor with winLeft == 0.
+    {
+        std::lock_guard<std::mutex> lk(emulatorMutex);
+        if (!home_editing_ok_locked() || rd8(0x97A8) != 0 || rd8(0x844B) != targetRow) {
+            link_exclusive_end();
+            return -1;
+        }
+    }
+
+    for (int i = 0; i < MAX_ITERS; i++) {
+        int curRow, curCol;
+        { std::lock_guard<std::mutex> lk(emulatorMutex); curRow = rd8(0x844B); curCol = rd8(0x844C); }
+
+        if (curRow != targetRow) { result = moves; break; }   // wrapped off the row
+        if (curCol == targetCol) { result = moves; break; }
+
+        int key = (curCol > targetCol) ? TILEM_KEY_LEFT : TILEM_KEY_RIGHT;
+        { std::lock_guard<std::mutex> lk(emulatorMutex); tilem_press_key(calc, key); }
+        link_run_sim(25000);
+        { std::lock_guard<std::mutex> lk(emulatorMutex); tilem_release_key(calc, key); }
+        link_run_sim(25000);
+        moves++;
+
+        int newRow, newCol;
+        { std::lock_guard<std::mutex> lk(emulatorMutex); newRow = rd8(0x844B); newCol = rd8(0x844C); }
+
+        if (newRow == curRow && newCol == curCol) {           // did not move -> edge
+            if (++stalled >= 2) { result = moves; break; }
+        } else {
+            stalled = 0;
+        }
+        // overshoot: went past the target column -> one step back and stop
+        if (newRow == targetRow &&
+            ((key == TILEM_KEY_LEFT  && newCol < targetCol) ||
+             (key == TILEM_KEY_RIGHT && newCol > targetCol))) {
+            int back = (key == TILEM_KEY_LEFT) ? TILEM_KEY_RIGHT : TILEM_KEY_LEFT;
+            { std::lock_guard<std::mutex> lk(emulatorMutex); tilem_press_key(calc, back); }
+            link_run_sim(25000);
+            { std::lock_guard<std::mutex> lk(emulatorMutex); tilem_release_key(calc, back); }
+            link_run_sim(25000);
+            moves++;
+            result = moves;
+            break;
+        }
+    }
+    if (result < 0) result = moves;
+
+    link_exclusive_end();
+    LOGI("moveHomeCursor: target=(%d,%d) moves=%d", targetRow, targetCol, moves);
+    return result;
 }
 
 
