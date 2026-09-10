@@ -17,6 +17,7 @@ import com.retrocalc.app.keys.keyMap
 import com.retrocalc.app.keys.secondLabels
 import com.retrocalc.app.keys.alphaLabels
 import com.retrocalc.app.keys.LabelInfo
+import com.retrocalc.app.util.ModifierIndicator
 
 object KeypadBinder {
     private const val TAG = "RetroCalc KeypadBinder"
@@ -26,18 +27,46 @@ object KeypadBinder {
     private val defaultTextSizeMap = mutableMapOf<Int, Float>()
     private var latestActivity: Activity? = null
 
-    // The visual keyboard state (NORMAL / SECOND / ALPHA) is fully UI-driven and
-    // owned by ModeManager.currentMode: RetroCalc sees every key press, so it
-    // always knows the modifier state without reading TI-OS RAM or waiting for
-    // emulator frames. TilEm still receives the real 2nd / ALPHA keys so the
-    // emulated calculator behaves normally - the two just don't query each other.
-    private val isSecondActive get() = ModeManager.isSecondActive()
-    private val isAlphaActive  get() = ModeManager.isAlphaActive()
+    // How key presses are GENERATED is still owned by ModeManager.currentMode
+    // (unchanged - RetroCalc sees every press and drives the input state machine
+    // from it). What the keyboard SHOWS is now resolved by ModifierIndicator:
+    // TI-OS's own RAM modifier flag (0x8A02) when it is known, otherwise the
+    // ModeManager fallback. This makes OS-driven changes (CATALOG auto alpha-
+    // lock, a consumed 2nd, error dialogs, ...) appear on the visual keyboard
+    // without ModeManager having to predict them.
+    private val isSecondActive get() = ModifierIndicator.isSecondPending()
+    private val isAlphaActive  get() = ModifierIndicator.isAlphaActive()
 
     private val MENU_BREAK_KEYS = setOf(
         R.id.btnApps, R.id.btnApps2, R.id.btnPrgm, R.id.btnVars,
         R.id.btnMath, R.id.btnStat
     )
+
+    // --- Key repeat: ONLY the four arrow keys ---------------------------------
+    private val ARROW_KEYS = setOf(R.id.btnLeft, R.id.btnRight, R.id.btnUp, R.id.btnDown)
+    private const val REPEAT_INITIAL_DELAY_MS = 400L
+    private const val REPEAT_INTERVAL_MS = 75L
+
+    private val repeatThread by lazy { HandlerThread("retrocalc-key-repeat").apply { start() } }
+    private val repeatHandler by lazy { Handler(repeatThread.looper) }
+    @Volatile private var repeatKeyCode = 0
+    private val repeatRunnable = object : Runnable {
+        override fun run() {
+            val k = repeatKeyCode
+            if (k == 0) return
+            TilemJniBridge.pressKey(k)                       // normal key-injection path
+            repeatHandler.postDelayed(this, REPEAT_INTERVAL_MS)
+        }
+    }
+    private fun startRepeat(keyCode: Int) {
+        repeatKeyCode = keyCode
+        repeatHandler.removeCallbacks(repeatRunnable)
+        repeatHandler.postDelayed(repeatRunnable, REPEAT_INITIAL_DELAY_MS)
+    }
+    private fun stopRepeat() {
+        repeatKeyCode = 0
+        repeatHandler.removeCallbacks(repeatRunnable)
+    }
 
     fun resetDefaultButtonTexts(activity: Activity) {
         keyMap.keys.forEach { id ->
@@ -75,6 +104,26 @@ object KeypadBinder {
 
         keyMap.forEach { (buttonId, keyCode) ->
             val btn = activity.findViewById<Button>(buttonId) ?: return@forEach
+
+            // Arrow keys: single press on DOWN + auto-repeat while held.
+            if (buttonId in ARROW_KEYS) {
+                btn.setOnTouchListener { _, ev ->
+                    when (ev.action) {
+                        MotionEvent.ACTION_DOWN -> {
+                            // exactly one press now, through the normal state machine
+                            ModeManager.handleNormalKeyPress(keyCode) { applyUi(activity) }
+                            applyUi(activity)
+                            vibrateIfEnabled()
+                            // then repeat the BARE key (never touches ModeManager / modifier state)
+                            startRepeat(keyCode)
+                        }
+                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> stopRepeat()
+                    }
+                    true
+                }
+                return@forEach
+            }
+
             btn.setOnTouchListener { _, ev ->
                 if (ev.action != MotionEvent.ACTION_DOWN) return@setOnTouchListener true
 
@@ -124,19 +173,24 @@ object KeypadBinder {
 
                     R.id.btnClear -> {
                         pressKey(keyCode)
+                        // CLEAR always drops the on-screen keyboard back to
+                        // NORMAL: an active 2nd / ALPHA (or ALPHA-lock) must not
+                        // survive a CLEAR. Emulator-side is unchanged - TI-OS
+                        // clears its own pending shift when it receives CLEAR.
+                        if (ModeManager.currentMode !is CalculatorMode.Normal) {
+                            ModeManager.reset()
+                        }
                         applyUi(activity)
                         vibrateIfEnabled()
                         return@setOnTouchListener true
                     }
 
                     else -> {
-                        if (buttonId in MENU_BREAK_KEYS && isAlphaActive) {
-                            // Pressing these buttons cancels alpha mode
-                            pressKeyWithTracking(TilemKeycodes.TILEM_KEY_ALPHA)
-                        }
-
-                        // pressKey(keyCode)
-
+                        // Do not cancel ALPHA before a menu-position key.  On a
+                        // real calculator those keys produce letters while
+                        // ALPHA is pending (MATH=A, APPS=B, PRGM=C, etc.).
+                        // Cancelling it here made program-name entry invoke a
+                        // menu instead of inserting the requested letter.
                         ModeManager.handleNormalKeyPress(keyCode) {
                            applyUi(activity)
                         }
@@ -149,28 +203,6 @@ object KeypadBinder {
             }
         }
     }
-fun dumpFlagByte(ram: ByteArray?, address: Int = 0x8445) {
-    if (ram == null || address < 0 || address >= ram.size) {
-        Log.w("FlagByte", "Invalid address or null data")
-        return
-    }
-
-    val byte = ram[address].toInt() and 0xFF
-    Log.d("FlagByte", "Byte at 0x${address.toString(16).uppercase()} = 0b${byte.toString(2).padStart(8, '0')} (${byte})")
-    for (bit in 7 downTo 0) {
-        val flag = (byte shr bit) and 1
-        Log.d("FlagByte", "Bit $bit: $flag (${if (flag == 1) "ON" else "off"})")
-    }
-}
-    fun pressKeyWithTracking(keycode: Int) {
-    Log.d("KeyTracker", "Pressing key $keycode")
-    TilemJniBridge.pressKey(keycode)
-
-    // Valfri analys:
-    val ram = TilemJniBridge.getRamBankArea()
-    dumpFlagByte(ram, 0x8445)
-}
-
     fun forceUiRefresh() {
         latestActivity?.let {
             updateKeyLabels(it)
@@ -179,6 +211,11 @@ fun dumpFlagByte(ram: ByteArray?, address: Int = 0x8445) {
     }
 
     private fun applyUi(activity: Activity) {
+        // Pull the freshest TI-OS modifier fact before repainting. One cheap
+        // JNI int read; safe to call right after a key event even though the
+        // emulator may not have processed that key yet - the per-frame refresh
+        // in MainActivity picks up the settled value a frame later.
+        ModifierIndicator.refresh()
         updateKeyLabels(activity)
         updateModifierIndicators(activity)
     }
@@ -203,7 +240,7 @@ fun dumpFlagByte(ram: ByteArray?, address: Int = 0x8445) {
     }
 
     private fun updateKeyLabels(activity: Activity) {
-        val modifier = ModeManager.getActiveModifier()
+        val modifier = ModifierIndicator.activeLabelModifier()
 
         keyMap.keys.forEach { id ->
             val btn = activity.findViewById<Button>(id) ?: return@forEach

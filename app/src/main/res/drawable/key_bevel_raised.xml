@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Subtle raised look for the keypad buttons. Applied as android:foreground on
+  CalcButton.Base, so it only overlays the button face - background colour,
+  tint, size, spacing and text are untouched. Very light 1px edge on top/left,
+  slightly darker 1px edge on bottom/right, plus a barely-there top-lighter /
+  bottom-darker gradient. No drop shadow, no gloss. Requires API 23 (View
+  foreground + layer-list item gravity); on older devices it is ignored and the
+  buttons render exactly as before.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- faint vertical gradient across the whole face -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#12FFFFFF"
+                android:endColor="#10000000"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- light highlight: top + left -->
+    <item android:height="1dp" android:gravity="top">
+        <shape android:shape="rectangle">
+            <solid android:color="#3DFFFFFF" />
+        </shape>
+    </item>
+    <item android:width="1dp" android:gravity="left">
+        <shape android:shape="rectangle">
+            <solid android:color="#33FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- darker edge: bottom + right -->
+    <item android:height="1dp" android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="#2E000000" />
+        </shape>
+    </item>
+    <item android:width="1dp" android:gravity="right">
+        <shape android:shape="rectangle">
+            <solid android:color="#29000000" />
+        </shape>
+    </item>
+
+</layer-list>

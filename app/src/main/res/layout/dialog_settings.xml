@@ -121,20 +121,20 @@
             android:text="📂 Load ROM file"
             android:layout_marginTop="16dp"/>
 
-        <!-- Importera program (.8xp) -->
+        <!-- Importera TI-variabel -->
         <Button
             android:id="@+id/btnImportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📥 Import Program"
+            android:text="📥 Import Variable"
             android:layout_marginTop="8dp"/>
 
-        <!-- Exportera program (.8xp) -->
+        <!-- Exportera TI-variabel -->
         <Button
             android:id="@+id/btnExportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📤 Export Program"
+            android:text="📤 Export Variable"
             android:layout_marginTop="8dp"/>
 
         <!-- Valid ROMs header -->

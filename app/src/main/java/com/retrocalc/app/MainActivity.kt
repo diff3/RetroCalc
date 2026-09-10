@@ -40,11 +40,16 @@ class MainActivity : AppCompatActivity() {
     private val emulatorLock = Any()
 
     private lateinit var lcdView: ImageView
-    private var isEmulatorRunning = false 
+    private var lcdTouch: LcdTouchController? = null
+    private var isEmulatorRunning = false
     private lateinit var prefs: SharedPreferences
     private var currentPalette = LcdPalette.TI_MONO
     private var allowLcdRendering = false 
-    private var emulatorIsReady = false
+    // Written by the startIfRomValid() worker (false at entry, true only once the
+    // whole async startup - startEmulatorWithModel + state restore + wake - has
+    // finished). Read from the import worker thread to keep a program transfer
+    // from overlapping (and being cancelled by) startup/state-restore.
+    @Volatile private var emulatorIsReady = false
 
     
     private var frameCounter = 0
@@ -110,6 +115,7 @@ class MainActivity : AppCompatActivity() {
 
 override fun onCreate(savedInstanceState: Bundle?) {
     Log.d(TAG, "onCreate: Starting MainActivity")
+    Log.i("RetroCalcTransfer", "LIFECYCLE onCreate savedState=${savedInstanceState != null} thread=${Thread.currentThread().name}")
 
     // setTheme(R.style.ClassicTheme)
     super.onCreate(savedInstanceState)
@@ -117,12 +123,27 @@ override fun onCreate(savedInstanceState: Bundle?) {
     SettingsHelper.init(this)
     instance = this
 
+    Log.i("RetroCalcTransfer", "LIFECYCLE onCreate -> stopEmulator()")
     TilemJniBridge.stopEmulator()
     initLayout()
 
     Log.d(TAG, "onCreate: Completed setup")
 }
 
+override fun onResume() {
+    super.onResume()
+    Log.i("RetroCalcTransfer", "LIFECYCLE onResume isEmulatorRunning=$isEmulatorRunning emulatorIsReady=$emulatorIsReady")
+}
+
+override fun onPause() {
+    Log.i("RetroCalcTransfer", "LIFECYCLE onPause isEmulatorRunning=$isEmulatorRunning emulatorIsReady=$emulatorIsReady")
+    super.onPause()
+}
+
+override fun onDestroy() {
+    Log.i("RetroCalcTransfer", "LIFECYCLE onDestroy isFinishing=$isFinishing isChangingConfigurations=$isChangingConfigurations")
+    super.onDestroy()
+}
 
 override fun onStart() {
     val currentPalette = SettingsHelper.getCurrentPalette(this)
@@ -131,6 +152,7 @@ override fun onStart() {
 
     super.onStart()
     Log.d(TAG, "onStart: Invoked")
+    Log.i("RetroCalcTransfer", "LIFECYCLE onStart isEmulatorRunning=$isEmulatorRunning nativeRunning=${runCatching { TilemJniBridge.isEmulatorRunning() }.getOrNull()}")
 
     if (isEmulatorRunning) {
         Log.i(TAG, "onStart: Emulator already running")
@@ -183,6 +205,7 @@ fun trySaveStateIfReady() {
 
     override fun onStop() {
         Log.d(TAG, "onStop: persisting state and stopping emulator")
+        Log.i("RetroCalcTransfer", "LIFECYCLE onStop begin isEmulatorRunning=$isEmulatorRunning emulatorIsReady=$emulatorIsReady isChangingConfigurations=$isChangingConfigurations")
         keepAwakeHandler.removeCallbacks(keepAwakeRunnable)
         stopAutosaveLoop()
 
@@ -203,15 +226,20 @@ fun trySaveStateIfReady() {
             if (saver.isAlive) Log.w(TAG, "onStop: save still running after 1500ms, letting it finish in background")
         }
 
+        Log.i("RetroCalcTransfer", "LIFECYCLE onStop -> stopEmulator()")
         TilemJniBridge.stopEmulator()
         isEmulatorRunning = false
         super.onStop()
+        Log.i("RetroCalcTransfer", "LIFECYCLE onStop end")
     }
 
 private fun initLayout() {
     setContentView(R.layout.activity_main)
 
     lcdView = findViewById(R.id.lcdView)
+
+    lcdTouch?.release()
+    lcdTouch = LcdTouchController(this, lcdView).also { it.attach() }
 
     KeypadBinder.setup(this) { code ->
         Log.d(TAG, "Pressed key: $code")
@@ -235,6 +263,14 @@ private fun initLayout() {
         frameCounter++
         //if (!allowLcdRendering) return
         LcdUtils.renderLcdFrame(this, lcdView, data, currentPalette.on, currentPalette.off)
+
+        // Once per frame re-read the TI-OS modifier flag (one cheap JNI int) so
+        // OS-driven changes RetroCalc never initiated (CATALOG auto alpha-lock,
+        // a 2nd consumed by a menu, error dialogs) show on the keyboard. Repaint
+        // only when it actually changed.
+        if (com.retrocalc.app.util.ModifierIndicator.refresh()) {
+            runOnUiThread { KeypadBinder.forceUiRefresh() }
+        }
     }
 
     KeypadBinder.resetDefaultButtonTexts(this)
@@ -248,6 +284,9 @@ fun startIfRomValid() {
         if (isEmulatorRunning) return
         isEmulatorRunning = true
     }
+    // A fresh startup/state-restore is about to run on the worker below; block
+    // any program import (see importProgramFromUri) until it has fully finished.
+    emulatorIsReady = false
 
     val prefs = getSharedPreferences("tilem_prefs", MODE_PRIVATE)
     val romPath = prefs.getString("current_rom", null) ?: run {
@@ -267,16 +306,34 @@ fun startIfRomValid() {
         Log.d(TAG, "startIfRomValid: Starting emulator")
         val modelId = RomUtils.getEffectiveModelId(this, romFile.absolutePath)
         Log.i(TAG, "startIfRomValid: model='$modelId' (${RomUtils.modelName(modelId)})")
+        Log.i("RetroCalcTransfer", "STARTUP startEmulatorWithModel begin model='$modelId' thread=${Thread.currentThread().name}")
         val started = TilemJniBridge.startEmulatorWithModel(romFile.absolutePath, modelId)
-        if (!started) {
-            Log.e(TAG, "startIfRomValid: Failed to start emulator")
-            synchronized(emulatorLock) { isEmulatorRunning = false }
-            return@Thread
-        }
+        Log.i("RetroCalcTransfer", "STARTUP startEmulatorWithModel end started=$started")
 
+        // Arm the native transfer-capability backstop from the single source of
+        // truth, REGARDLESS of `started`: startEmulatorWithModel() returns false
+        // when the native emulator is already alive (Activity recreated / app
+        // resumed while the process persisted), and in that case the emulator is
+        // perfectly usable - it must not be left with transfer gated off.
         val transferAllowed = RomUtils.supportsProgramTransfer(romFile.absolutePath)
         TilemJniBridge.setProgramTransferAllowed(transferAllowed)
-        Log.i(TAG, "startIfRomValid: programTransferAllowed=$transferAllowed")
+        Log.i("RetroCalcTransfer",
+            "startIfRomValid: rom=${romFile.name} model='$modelId' started=$started " +
+            "supportsProgramTransfer=$transferAllowed -> setProgramTransferAllowed($transferAllowed)")
+
+        if (!started) {
+            Log.e(TAG, "startIfRomValid: startEmulatorWithModel returned false " +
+                "(already running or load failed) - not re-initialising")
+            synchronized(emulatorLock) { isEmulatorRunning = false }
+            // The native emulator is still alive and usable in the "already
+            // running" case - don't leave an import blocked forever waiting for
+            // a readiness flag that this bailed-out worker will never set.
+            if (runCatching { TilemJniBridge.isEmulatorRunning() }.getOrDefault(false)) {
+                emulatorIsReady = true
+                Log.i("RetroCalcTransfer", "STARTUP not re-initialising; native emulator already running -> emulatorIsReady=true")
+            }
+            return@Thread
+        }
 
         val speedPercent = SettingsHelper.getEmulationSpeedPercent(this)
         TilemJniBridge.setEmulationSpeed(speedPercent / 100f)
@@ -293,16 +350,23 @@ fun startIfRomValid() {
         }
 
         val restored = if (SettingsHelper.autoSaveState) {
-            RomUtils.loadEmulatorStateWithRecovery(this)
-        } else false
+            Log.i("RetroCalcTransfer", "STATE_LOAD_BEGIN thread=${Thread.currentThread().name}")
+            val r = RomUtils.loadEmulatorStateWithRecovery(this)
+            Log.i("RetroCalcTransfer", "STATE_LOAD_END restored=$r")
+            r
+        } else {
+            Log.i("RetroCalcTransfer", "STATE_LOAD_SKIPPED autoSaveState=false")
+            false
+        }
         Log.i(TAG, "startIfRomValid: state restored=$restored")
 
-        // Tryck på ON-knapp efter state
+        // Tryck på ON-knapp efter state (boot-only pulse - see wakeCalculator() doc)
         Thread.sleep(100)
-        TilemJniBridge.pressKey(TilemKeycodes.TILEM_KEY_ON)
+        TilemJniBridge.wakeCalculator()
         Log.d(TAG, "startIfRomValid: ON key pressed")
 
         emulatorIsReady = true
+        Log.i("RetroCalcTransfer", "STARTUP emulatorIsReady=true (startup thread complete)")
         Log.i(TAG, "startIfRomValid: Emulator fully ready")
     }.start()
 
@@ -319,6 +383,7 @@ fun shutdownEmulator() {
         if (!isEmulatorRunning) return
 
         Log.d(TAG, "shutdownEmulator: Stopping emulator")
+        Log.i("RetroCalcTransfer", "LIFECYCLE shutdownEmulator -> stopEmulator() thread=${Thread.currentThread().name}")
         TilemJniBridge.stopEmulator()
         isEmulatorRunning = false
     }
@@ -326,6 +391,7 @@ fun shutdownEmulator() {
 
 fun activateRomAndRestart(romFile: File) {
     Log.i(TAG, "activateRomAndRestart: ROM=${romFile.name}")
+    Log.i("RetroCalcTransfer", "LIFECYCLE activateRomAndRestart rom=${romFile.name}")
 
     getSharedPreferences("tilem_prefs", MODE_PRIVATE).edit()
         .putString("current_rom", romFile.absolutePath)
@@ -347,7 +413,7 @@ fun activateRomAndRestart(romFile: File) {
 }
 
 
-// --- Import a .8xp program into the emulated calculator over the link port ---
+// --- Import a TI variable file into the emulated calculator over the link port ---
 internal val programPickerLauncher =
     registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) {
@@ -360,84 +426,140 @@ internal val programPickerLauncher =
 // TI-83+/84+ variable-file container extensions accepted for import. This is
 // only a light pre-filter for a nicer error message - the real validation is
 // the file's magic + variable-entry structure, checked natively in
-// parse_ti_program_file() regardless of what the name says.
-private val SUPPORTED_PROGRAM_EXTENSIONS = listOf(".8xp", ".83p", ".8xg", ".83g")
+// parse_ti_program_file() regardless of what the name says. See TiVarTypes.
+private val SUPPORTED_PROGRAM_EXTENSIONS = com.retrocalc.app.util.TiVarTypes.IMPORT_EXTENSIONS
 
 private fun importProgramFromUri(uri: Uri) {
-    if (!RomUtils.supportsProgramTransfer(this)) {
+    // Resolve the transfer policy ONCE, from the single source of truth, and
+    // re-assert it into native right here - at the point of use. startIfRomValid()
+    // is the only other place that calls setProgramTransferAllowed(), and it does
+    // so only when startEmulatorWithModel() returns true; an Activity recreation
+    // / return-to-app where the native emulator is still alive skips that path,
+    // which used to leave g_programTransferAllowed=false and every sendProgram()
+    // returning rc=9 for the rest of the process. Re-arming here closes that gap
+    // without touching the transport. (RetroCalcTransfer log tag.)
+    val T = "RetroCalcTransfer"
+    val romPath = getSharedPreferences("tilem_prefs", MODE_PRIVATE).getString("current_rom", null)
+    val model = romPath?.let { RomUtils.getEffectiveModelId(this, it) } ?: '?'
+    val allowed = RomUtils.supportsProgramTransfer(romPath)
+    val shaHead = RomUtils.lastCheckedRomSha256?.take(16) ?: "n/a"
+    Log.i(T, "IMPORT_BEGIN t=${System.currentTimeMillis()} isEmulatorRunning=$isEmulatorRunning " +
+            "emulatorIsReady=$emulatorIsReady nativeRunning=${runCatching { TilemJniBridge.isEmulatorRunning() }.getOrNull()}")
+    TilemJniBridge.setProgramTransferAllowed(allowed)
+    Log.i(T, "import: rom=${romPath?.let { File(it).name }} model='$model' sha256=$shaHead… " +
+            "supportsProgramTransfer=$allowed -> setProgramTransferAllowed($allowed)")
+
+    if (!allowed) {
         Toast.makeText(this, RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
-        Log.w(TAG, "importProgram: blocked, active ROM does not support program transfer")
+        Log.w(T, "import: blocked, active ROM does not support program transfer (rom=$romPath)")
         return
     }
-    val name = RomUtils.getFileNameFromUri(this, uri) ?: "program.8xp"
+    val name = RomUtils.getFileNameFromUri(this, uri) ?: "variable.8xp"
     val lower = name.lowercase()
     if (SUPPORTED_PROGRAM_EXTENSIONS.none { lower.endsWith(it) }) {
-        Toast.makeText(this, "Please pick a TI program file (.8xp, .83p, .8xg, .83g)", Toast.LENGTH_LONG).show()
-        Log.w(TAG, "importProgram: unsupported extension: $name")
+        Toast.makeText(this, "Please pick a TI variable file (.8xp, .8xl, .8xm, .8xv, .8xg, …)", Toast.LENGTH_LONG).show()
+        Log.w(T, "import: unsupported extension: $name")
         return
     }
 
     Toast.makeText(this, "Importing $name…", Toast.LENGTH_SHORT).show()
 
     Thread {
+        // Wait until the async startup/resume (startEmulatorWithModel + state
+        // restore + wake, kicked off by onStart()/startIfRomValid()) has fully
+        // finished before starting the transfer. The file-picker round-trip
+        // makes onStart() fire at almost the same moment as this callback, and
+        // load_state_with_recovery() - part of that startup - would otherwise
+        // invalidate the calc generation mid-transfer and the import comes back
+        // rc=10 (cancelled). This is the readiness handshake, not a fixed sleep.
+        run {
+            val deadline = System.currentTimeMillis() + 8000L
+            var waited = false
+            while (!emulatorIsReady && System.currentTimeMillis() < deadline) {
+                waited = true
+                Thread.sleep(50)
+            }
+            if (waited) Log.i(T, "import: waited for emulatorIsReady=$emulatorIsReady " +
+                "(startup/state-restore in progress); proceeding")
+            if (!emulatorIsReady) Log.w(T, "import: emulatorIsReady still false after 8s - proceeding anyway, native will gate")
+        }
+
         val bytes: ByteArray? = try {
             contentResolver.openInputStream(uri)?.use { it.readBytes() }
         } catch (e: Exception) {
-            Log.e(TAG, "importProgram: read failed", e)
+            Log.e(T, "import: read failed", e)
             null
         }
+        Log.i(T, "import: file=$name bytes=${bytes?.size ?: -1} emulatorRunning=${TilemJniBridge.isEmulatorRunning()} emulatorIsReady=$emulatorIsReady")
 
         val rc = if (bytes == null || bytes.isEmpty()) {
             2
         } else {
             try {
+                Log.i(T, "import: calling native sendProgram(${bytes.size} bytes)")
                 TilemJniBridge.sendProgram(bytes)
             } catch (t: Throwable) {
-                Log.e(TAG, "importProgram: sendProgram threw", t)
+                Log.e(T, "import: sendProgram threw", t)
                 5
             }
         }
+        Log.i(T, "import: native sendProgram -> rc=$rc")
 
         val msg = when (rc) {
-            0 -> "Sent \"$name\" — open PRGM on the calculator"
+            0 -> "Sent \"$name\" to the calculator"
             1 -> "Emulator not running"
             2 -> "Could not read the file"
-            3 -> "Not a valid TI program file"
-            4 -> "That file contains no TI program variable"
+            3 -> "Not a valid TI variable file"
+            4 -> "That file contains no transferable TI variable"
             5 -> "Link transfer failed — is the calculator on the home screen?"
-            6 -> "The calculator rejected the program"
+            6 -> "The calculator rejected the variable"
             9 -> RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE
+            10 -> "Transfer cancelled"
             else -> "Import failed ($rc)"
         }
-        Log.i(TAG, "importProgram: $name -> rc=$rc ($msg)")
+        Log.i(T, "import: $name -> rc=$rc userMessage=\"$msg\"")
         runOnUiThread {
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
         }
     }.start()
 }
 
-// --- Export a program from the emulated calculator to a .8xp on Android ------
-private data class ExportTarget(val name: String, val type: Int, val archived: Boolean)
+// --- Export a variable from the emulated calculator to a TI file on Android ---
+//   nameHex  = 16 hex chars of the raw VAR-header name8 (what goes on the wire)
+//   display  = readable name for the picker / filename (never sent to the calc)
+private data class ExportTarget(
+    val nameHex: String, val display: String, val type: Int, val archived: Boolean,
+)
 private var pendingExport: ExportTarget? = null
+
+private fun hexToBytes(hex: String): ByteArray {
+    val n = hex.length / 2
+    return ByteArray(n) { ((hex[it * 2].digitToInt(16) shl 4) or hex[it * 2 + 1].digitToInt(16)).toByte() }
+}
 
 private fun linkErrMsg(code: Int, fallback: String) = when (code) {
     1 -> "Emulator not running"
+    4 -> "That variable type can't be transferred"
     5 -> "Link timeout / bad packet — is the calculator on the home screen?"
-    6 -> "Calculator rejected the request (program gone?)"
+    6 -> "Calculator rejected the request (variable gone?)"
     7 -> "Directory request failed"
-    8 -> "Failed to build the .8xp file"
+    8 -> "Failed to build the TI file"
     9 -> RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE
     else -> fallback
 }
 
-/** Settings → Export program: ask the calc for its program list, then let the user pick. */
+/** Settings → Export variable: ask the calc for its variable list, then let the user pick. */
 fun startProgramExport() {
-    if (!RomUtils.supportsProgramTransfer(this)) {
+    // Same point-of-use re-arm as importProgramFromUri() - see the note there.
+    val allowed = RomUtils.supportsProgramTransfer(this)
+    TilemJniBridge.setProgramTransferAllowed(allowed)
+    Log.i("RetroCalcTransfer", "export: supportsProgramTransfer=$allowed -> setProgramTransferAllowed($allowed)")
+    if (!allowed) {
         Toast.makeText(this, RomUtils.PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE, Toast.LENGTH_LONG).show()
         Log.w(TAG, "startProgramExport: blocked, active ROM does not support program transfer")
         return
     }
-    Toast.makeText(this, "Reading program list…", Toast.LENGTH_SHORT).show()
+    Toast.makeText(this, "Reading variable list…", Toast.LENGTH_SHORT).show()
     Thread {
         val rows = try { TilemJniBridge.listPrograms() } catch (t: Throwable) {
             Log.e(TAG, "startProgramExport: listPrograms threw", t); emptyArray<String>()
@@ -446,25 +568,31 @@ fun startProgramExport() {
         Log.i(TAG, "startProgramExport: ${rows.size} rows, err=$err")
         runOnUiThread {
             if (rows.isEmpty()) {
-                Toast.makeText(this, linkErrMsg(err, "No programs on the calculator"), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, linkErrMsg(err, "No variables on the calculator"), Toast.LENGTH_LONG).show()
                 return@runOnUiThread
             }
             val targets = rows.mapNotNull { row ->
                 val p = row.split('\t')
-                if (p.size >= 4) ExportTarget(p[0], p[1].toIntOrNull() ?: 5, p[3] == "1") else null
+                if (p.size < 4 || p[0].length != 16) return@mapNotNull null
+                val type = p[1].toIntOrNull() ?: return@mapNotNull null
+                val display = com.retrocalc.app.util.TiVarTypes.decodeVarName(hexToBytes(p[0]))
+                ExportTarget(p[0], display, type, p[3] == "1")
             }
             val labels = targets.map { t ->
                 buildString {
-                    append(t.name)
-                    if (t.type == 6) append("  (protected)")
+                    append(com.retrocalc.app.util.TiVarTypes.label(t.type))
+                    append(": ")
+                    append(t.display)
                     if (t.archived) append("  (archived)")
                 }
             }.toTypedArray()
             AlertDialog.Builder(this)
-                .setTitle("Export program")
+                .setTitle("Export variable")
                 .setItems(labels) { _, i ->
-                    pendingExport = targets[i]
-                    createProgramDocLauncher.launch("${targets[i].name}.8xp")
+                    val t = targets[i]
+                    pendingExport = t
+                    createProgramDocLauncher.launch(
+                        "${t.display}.${com.retrocalc.app.util.TiVarTypes.ext(t.type)}")
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
@@ -480,9 +608,10 @@ internal val createProgramDocLauncher =
             Log.w(TAG, "createProgramDocLauncher: cancelled (uri=$uri target=$target)")
             return@registerForActivityResult
         }
+        val fname = "${target.display}.${com.retrocalc.app.util.TiVarTypes.ext(target.type)}"
         Thread {
             val bytes = try {
-                TilemJniBridge.exportProgram(target.name, target.type, target.archived)
+                TilemJniBridge.exportProgram(target.nameHex, target.type, target.archived)
             } catch (t: Throwable) {
                 Log.e(TAG, "exportProgram threw", t); ByteArray(0)
             }
@@ -498,11 +627,11 @@ internal val createProgramDocLauncher =
             } catch (e: Exception) {
                 Log.e(TAG, "exportProgram: write failed", e); false
             }
-            Log.i(TAG, "exportProgram: ${target.name}.8xp -> wrote=$wrote (${bytes.size} bytes)")
+            Log.i(TAG, "exportProgram: $fname -> wrote=$wrote (${bytes.size} bytes)")
             runOnUiThread {
                 Toast.makeText(
                     this,
-                    if (wrote) "Saved ${target.name}.8xp" else "Could not write the file",
+                    if (wrote) "Saved $fname" else "Could not write the file",
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -532,45 +661,63 @@ internal val romPickerLauncher =
                 tmpRomFile.outputStream().use { output -> input.copyTo(output) }
             }
 
-            // Steg 2: Kolla modell-ID
-            val modelId = TilemJniBridge.getRomModelId(tmpRomFile.absolutePath)
-            val supportedModels = listOf('p', 's', '4', 'z', 'n')
-            if (modelId !in supportedModels) {
-                Log.w(TAG, "romPickerLauncher: Unsupported model ID: $modelId")
-                Toast.makeText(this, "Only TI-83 and TI-84 models are supported.", Toast.LENGTH_LONG).show()
-                tmpRomFile.delete()
-                return@registerForActivityResult
-            }
-
-            // Steg 3: Validera ROM-formatet
-            if (!TilemJniBridge.validateRom(tmpRomFile.absolutePath)) {
-                Log.w(TAG, "romPickerLauncher: ROM validation failed")
+            // Steg 2: Auto-detektera modell (tilem_guess_rom_type - en heuristik,
+            // inte alltid korrekt, se t.ex. TI83Pv1_13.rom -> misdetected TI-73).
+            val detectedModel = TilemJniBridge.getRomModelId(tmpRomFile.absolutePath)
+            if (detectedModel == '\u0000' || !TilemJniBridge.validateRom(tmpRomFile.absolutePath)) {
+                Log.w(TAG, "romPickerLauncher: ROM validation failed (detected='$detectedModel')")
                 Toast.makeText(this, "ROM file is invalid or corrupt.", Toast.LENGTH_LONG).show()
                 tmpRomFile.delete()
                 return@registerForActivityResult
             }
 
-            // Steg 4: Spara till riktig plats i appens storage
-            val finalRomFile = File(filesDir, fileName)
-            tmpRomFile.copyTo(finalRomFile, overwrite = true)
-            tmpRomFile.delete()
-
-            // Spara modell-ID
-            getSharedPreferences("tilem_prefs", MODE_PRIVATE)
-                .edit()
-                .putString("rom_model_${finalRomFile.absolutePath}", modelId.toString())
-                .apply()
-
-            Log.i(TAG, "romPickerLauncher: ROM copied: ${finalRomFile.name}, model=$modelId")
-            activateRomAndRestart(finalRomFile)
-
-            Toast.makeText(this, "ROM uploaded: ${finalRomFile.name}", Toast.LENGTH_SHORT).show()
-
+            // Steg 3: Låt användaren bekräfta eller korrigera detekterad modell,
+            // sedan slutför importen med det VALDA (inte bara det gissade) ID:t.
+            showModelConfirmDialog(detectedModel) { chosenModel ->
+                finishRomImport(tmpRomFile, fileName, chosenModel)
+            }
         } catch (e: Exception) {
             Log.e(TAG, "romPickerLauncher: Error loading ROM: ${e.message}", e)
             tmpRomFile.delete()
             Toast.makeText(this, "Error loading ROM", Toast.LENGTH_SHORT).show()
         }
     }
+
+/** "Detected calculator: X" with [Use detected model] / [Choose model manually].
+ *  Manual choice is limited to the five officially supported target models -
+ *  the detected model (even one outside that list, e.g. 'n' Nspire-84+-mode)
+ *  can still be accepted as-is via the first button. */
+private fun showModelConfirmDialog(detectedModel: Char, onResolved: (Char) -> Unit) {
+    AlertDialog.Builder(this)
+        .setTitle("Detected calculator")
+        .setMessage(RomUtils.modelName(detectedModel))
+        .setPositiveButton("Use detected model") { _, _ -> onResolved(detectedModel) }
+        .setNegativeButton("Choose model manually") { _, _ ->
+            val names = RomUtils.OFFICIAL_MODELS.map { it.second }.toTypedArray()
+            AlertDialog.Builder(this)
+                .setTitle("Select calculator model")
+                .setItems(names) { _, which -> onResolved(RomUtils.OFFICIAL_MODELS[which].first) }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+        .setCancelable(false)
+        .show()
+}
+
+private fun finishRomImport(tmpRomFile: File, fileName: String, modelId: Char) {
+    val finalRomFile = File(filesDir, fileName)
+    tmpRomFile.copyTo(finalRomFile, overwrite = true)
+    tmpRomFile.delete()
+
+    // Once chosen (auto-accepted or manually corrected), this sticks for this
+    // ROM path - startIfRomValid()/activateRomAndRestart() read it back via
+    // RomUtils.getEffectiveModelId() and never re-run auto-detection for it.
+    RomUtils.setModelIdForRom(this, finalRomFile.absolutePath, modelId)
+
+    Log.i(TAG, "romPickerLauncher: ROM copied: ${finalRomFile.name}, model='$modelId' (${RomUtils.modelName(modelId)})")
+    activateRomAndRestart(finalRomFile)
+
+    Toast.makeText(this, "ROM uploaded: ${finalRomFile.name} (${RomUtils.modelName(modelId)})", Toast.LENGTH_LONG).show()
+}
 
 }

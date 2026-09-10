@@ -100,25 +100,45 @@ private fun showToast(context: Context, message: String) {
     // Program Transfer Policy
     // =========================
     //
-    // BASIC/ASM program import/export is only verified against one specific
-    // ROM image. Other ROMs can share the same model_id (e.g. another TI-84
-    // Plus dump is still model_id='4'/'z'), so model_id is NOT a safe way to
-    // gate this - identity must be the ROM file's own content.
+    // BASIC/ASM program import/export is only enabled for ROM images it has
+    // actually been verified against. Other ROMs can share the same model_id
+    // (e.g. another TI-84 Plus dump is still model_id='4'/'z'), so model_id is
+    // NOT a safe way to gate this - identity must be the ROM file's own content.
+    // This is a per-image allowlist, NOT per-model: adding a hash enables
+    // exactly that one ROM.
 
-    /** SHA-256 of the verified TI-84 Plus SE OS 2.55MP ROM image that program
-     *  import/export (BASIC + ASM) has actually been tested against. */
-    private const val REFERENCE_ROM_SHA256 =
-        "748c89336118e10c221fb5149b9a53ab2a7a828c504f6829f94926f353d1e491"
+    /** SHA-256 of every ROM image program transfer is verified/enabled for:
+     *   - TI84Psev2_55mp.rom  (model 'n', TI-84 Plus / Nspire 84+ mode) - verified
+     *   - TI83Psev1_19.rom    (model 's', TI-83 Plus Silver Edition)    - enabled
+     *                          for Android verification (transport already
+     *                          proven in the headless rig). */
+    private val VERIFIED_ROM_SHA256 = setOf(
+        "748c89336118e10c221fb5149b9a53ab2a7a828c504f6829f94926f353d1e491",
+        "55c318616fad4fc32335c59f97fbca21f0a02424bece13b088cc11e0af73d993",
+    )
 
-    /** Filename fallback, used only if the ROM file can't be hashed (e.g. a
+    /** Filename fallback, used only if a ROM file can't be hashed (e.g. a
      *  transient I/O error) - not a security boundary, just keeps the UI from
      *  breaking open in that edge case. */
-    private const val REFERENCE_ROM_FILENAME = "TI84Psev2_55mp.rom"
+    private val REFERENCE_ROM_FILENAMES = setOf("TI84Psev2_55mp.rom", "TI83Psev1_19.rom")
 
     const val PROGRAM_TRANSFER_UNSUPPORTED_MESSAGE =
-        "Program transfer is only supported for TI-84 Plus OS 2.55MP"
+        "Program transfer is not verified for this ROM yet"
 
+    // Only *positive* results are cached: a ROM whose hash matched can never
+    // stop matching, so that answer is safe to reuse forever. A negative,
+    // however, may be transient - the ROM file can be missing/half-written the
+    // very first time this is queried (e.g. during Activity startup, before
+    // startIfRomValid() has finished copying/registering it) - so a `false`
+    // must NOT be memoised, or program transfer stays disabled for the whole
+    // process even after the ROM is in place. See RetroCalcTransfer logging.
     private val transferPolicyCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    /** SHA-256 (hex) of the ROM most recently examined by [supportsProgramTransfer],
+     *  or null if none succeeded. Diagnostic only - lets the transfer log show
+     *  which image the policy decision was made against without re-hashing. */
+    @Volatile var lastCheckedRomSha256: String? = null
+        private set
 
     /** Single source of truth for "is program import/export available for this
      *  ROM?". All UI (SettingsDialog) and native entry points (via
@@ -137,13 +157,14 @@ private fun showToast(context: Context, message: String) {
                 while (input.read(buf).also { n = it } > 0) digest.update(buf, 0, n)
             }
             val hex = digest.digest().joinToString("") { "%02x".format(it) }
-            hex == REFERENCE_ROM_SHA256
+            lastCheckedRomSha256 = hex
+            hex in VERIFIED_ROM_SHA256
         } catch (e: Exception) {
             Log.w(TAG, "supportsProgramTransfer: hash failed for $romPath, falling back to filename: ${e.message}")
-            File(romPath).name == REFERENCE_ROM_FILENAME
+            File(romPath).name in REFERENCE_ROM_FILENAMES
         }
         Log.i(TAG, "supportsProgramTransfer: ${File(romPath).name} -> $result")
-        transferPolicyCache[romPath] = result
+        if (result) transferPolicyCache[romPath] = result   // cache positives only (see note above)
         return result
     }
 

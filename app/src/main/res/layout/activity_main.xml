@@ -53,60 +53,153 @@
                 android:text="GRAPH" />
         </LinearLayout>
 
-        <!-- Row 2 -->
-        <LinearLayout style="@style/CalcRowSmallButtons">
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btn2nd" 
-                style="@style/CalcButton.Second" 
-                android:text="2ND" />
+        <!-- Rows 2-3: left column block (2ND/MODE/DEL over ALPHA/X,T,θ,n/STAT,
+             grid positions unchanged) + a compact D-pad for the four arrows,
+             clustered like the physical TI-84+ SE navigation pad. Only the four
+             arrow buttons moved; their ids, style, key mappings and behaviour
+             are unchanged. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:orientation="horizontal">
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnMode" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="MODE" />
+            <!-- left 3 grid columns, two rows, exactly as before -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="3"
+                android:orientation="vertical">
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnDel" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="DEL" />
+                <LinearLayout style="@style/CalcRowSmallButtons">
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btn2nd"
+                        style="@style/CalcButton.Second"
+                        android:text="2ND" />
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnUp" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="▲" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnMode"
+                        style="@style/CalcButton.GrayMedium"
+                        android:text="MODE" />
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnDown" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="▼" />
-        </LinearLayout>
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnDel"
+                        style="@style/CalcButton.GrayMedium"
+                        android:text="DEL" />
+                </LinearLayout>
 
-        <!-- Row 3 -->
-        <LinearLayout style="@style/CalcRowSmallButtons">
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnAlpha" 
-                style="@style/CalcButton.Alpha" 
-                android:text="ALPHA" />
+                <LinearLayout style="@style/CalcRowSmallButtons">
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnAlpha"
+                        style="@style/CalcButton.Alpha"
+                        android:text="ALPHA" />
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnApps" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="X,T,Ø,n" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnApps"
+                        style="@style/CalcButton.GrayMedium"
+                        android:includeFontPadding="false"
+                        android:textSize="10sp"
+                        android:text="X,T,θ,n" />
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnStat" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="STAT" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnStat"
+                        style="@style/CalcButton.GrayMedium"
+                        android:text="STAT" />
+                </LinearLayout>
+            </LinearLayout>
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnLeft" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="◀" />
+            <!-- right 2 grid columns: compact D-pad
+                       ▲
+                   ◀       ▶
+                       ▼        -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:orientation="vertical">
 
-            <androidx.appcompat.widget.AppCompatButton 
-                android:id="@+id/btnRight" 
-                style="@style/CalcButton.GrayMedium" 
-                android:text="▶" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+                    <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnUp"
+                        style="@style/CalcButton.GrayMedium"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="0sp"
+                        android:includeFontPadding="false"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:drawableTop="@drawable/ic_nav_up"
+                        android:drawablePadding="0dp" />
+                    <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnLeft"
+                        style="@style/CalcButton.GrayMedium"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="0sp"
+                        android:includeFontPadding="false"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:drawableTop="@drawable/ic_nav_left"
+                        android:drawablePadding="0dp" />
+                    <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnRight"
+                        style="@style/CalcButton.GrayMedium"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="0sp"
+                        android:includeFontPadding="false"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:drawableTop="@drawable/ic_nav_right"
+                        android:drawablePadding="0dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+                    <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnDown"
+                        style="@style/CalcButton.GrayMedium"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="0sp"
+                        android:includeFontPadding="false"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:drawableTop="@drawable/ic_nav_down"
+                        android:drawablePadding="0dp" />
+                    <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Row 4 -->

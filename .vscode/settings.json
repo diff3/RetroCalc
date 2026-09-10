@@ -10,5 +10,6 @@
         "ios": "cpp",
         "compare": "cpp",
         "cstdint": "cpp"
-    }
+    },
+    "editor.cursorStyle": "block"
 }

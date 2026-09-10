@@ -8,6 +8,10 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">#000000</item>
         <item name="android:textSize">13sp</item>
+        <!-- Subtle raised/pushed-in bevel overlaid on the button face only.
+             Does not affect the button's own background colour, tint, size,
+             spacing or text. API 23+; ignored (flat, as before) on older. -->
+        <item name="android:foreground">@drawable/key_bevel</item>
     </style>
 
     <style name="CalcRow">

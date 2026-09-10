@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared keypad-button overlay: raised by default, pushed-in while pressed.
+     Referenced once from CalcButton.Base (android:foreground). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/key_bevel_pressed" />
+    <item android:drawable="@drawable/key_bevel_raised" />
+</selector>

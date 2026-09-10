@@ -21,7 +21,6 @@ import androidx.fragment.app.DialogFragment
 import androidx.preference.PreferenceManager
 import com.retrocalc.app.util.LcdPalette
 import com.retrocalc.app.MainActivity
-import com.retrocalc.app.KeypadBinder
 import java.io.File
 import java.text.DecimalFormat
 
