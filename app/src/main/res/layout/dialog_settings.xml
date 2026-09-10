@@ -126,7 +126,7 @@
             android:id="@+id/btnImportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📥 Import Variable"
+            android:text="📥 Import"
             android:layout_marginTop="8dp"/>
 
         <!-- Exportera TI-variabel -->
@@ -134,7 +134,7 @@
             android:id="@+id/btnExportProgram"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📤 Export Variable"
+            android:text="📤 Export"
             android:layout_marginTop="8dp"/>
 
         <!-- Valid ROMs header -->

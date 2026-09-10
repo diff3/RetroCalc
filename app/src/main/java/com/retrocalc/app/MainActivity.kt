@@ -587,7 +587,7 @@ fun startProgramExport() {
                 }
             }.toTypedArray()
             AlertDialog.Builder(this)
-                .setTitle("Export variable")
+                .setTitle("Export")
                 .setItems(labels) { _, i ->
                     val t = targets[i]
                     pendingExport = t
@@ -610,6 +610,20 @@ internal val createProgramDocLauncher =
         }
         val fname = "${target.display}.${com.retrocalc.app.util.TiVarTypes.ext(target.type)}"
         Thread {
+            // The SAF CreateDocument picker sent this Activity through
+            // onStop() -> stopEmulator(); onStart()/startIfRomValid() is
+            // bringing the emulator back on its own worker thread. Re-assert the
+            // transfer policy and wait for readiness at the point of use -
+            // exactly the handshake importProgramFromUri() does - otherwise
+            // exportProgram() races the restart and link_session_begin() fails
+            // with LINK_ERR_NOT_READY, surfacing as "Emulator not running".
+            TilemJniBridge.setProgramTransferAllowed(RomUtils.supportsProgramTransfer(this))
+            run {
+                val deadline = System.currentTimeMillis() + 8000L
+                while (!emulatorIsReady && System.currentTimeMillis() < deadline) Thread.sleep(50)
+                Log.i("RetroCalcTransfer", "export: emulatorIsReady=$emulatorIsReady " +
+                        "nativeRunning=${runCatching { TilemJniBridge.isEmulatorRunning() }.getOrNull()} - proceeding")
+            }
             val bytes = try {
                 TilemJniBridge.exportProgram(target.nameHex, target.type, target.archived)
             } catch (t: Throwable) {
